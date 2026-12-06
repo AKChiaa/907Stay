@@ -2,7 +2,7 @@
 // Same pages, wording and look as the WordPress site (navy, gold, cream; Playfair Display, Lato,
 // DM Serif Text links; a photo banner with a big title and the booking bar on every page).
 // Every page shares one header and footer from here, so a phone number or a link changes in one place.
-import { mkdirSync, writeFileSync, existsSync, readdirSync, copyFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,10 +29,14 @@ const SITE = {
   videoAurora: 'https://youtu.be/XWAGxWyDa6Q', videoCabins: 'https://youtu.be/QQNq-cefs54',
 };
 
-// Photos: a file with the same name in img/ is used if it is there; otherwise the picture still
-// loads from the old WordPress site. Put the originals into img/ before 907stay.com is moved.
-const local = new Set(existsSync(join(ROOT, 'img')) ? readdirSync(join(ROOT, 'img')) : []);
-const img = (wpPath) => { const f = basename(wpPath); return local.has(f) ? `/img/${f}` : `https://907stay.com/wp-content/uploads/${wpPath}`; };
+// Photos: the copies in img/ (same dated folders as WordPress, e.g. img/2026/08/Moose.png) are used
+// when they are there; otherwise a picture still loads from the old WordPress site.
+// A GitHub Action (.github/workflows/fetch-photos.yml) copies them in from img/SOURCES.txt.
+let localHits = 0;
+const img = (wpPath) => {
+  if (existsSync(join(ROOT, 'img', wpPath))) { localHits++; return `/img/${wpPath}`; }
+  return `https://907stay.com/wp-content/uploads/${wpPath}`;
+};
 const P = {
   logo: img('2026/01/Logo.png'),
   bannerHome: img('2026/02/make_the_mountains_have_more_r_Nano_Banana_Pro_81822.jpg'),
@@ -614,7 +618,7 @@ ${hero('Policies', 'House rules, terms and privacy.', 'The short list of rules t
 mkdirSync(join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, 'assets', CSS_NAME), CSS);
 writeFileSync(join(OUT, 'assets', 'site.css'), CSS); // old name, for anyone still holding it
-if (local.size) { mkdirSync(join(OUT, 'img'), { recursive: true }); for (const f of local) copyFileSync(join(ROOT, 'img', f), join(OUT, 'img', f)); }
+if (existsSync(join(ROOT, 'img'))) cpSync(join(ROOT, 'img'), join(OUT, 'img'), { recursive: true, filter: (f) => !f.endsWith('SOURCES.txt') });
 for (const p of pages) {
   const dir = join(OUT, p.path); mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), page(p));
@@ -626,4 +630,4 @@ writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p => `<url><loc>${SITE.url}${p.path}</loc></url>`).join('')}</urlset>\n`);
 writeFileSync(join(OUT, '404.html'), page({ path: '/404', title: 'Page not found | Stay Alaska', description: 'This page has moved.', cls: 'gp-page', bookingBar: false, top: { title: 'Page not found', photo: P.bannerHome }, body: hero('404', 'That page moved.', 'Everything from the old site is still here — try the menu above.', `${btnBook()}<a class="btn btn-ghost" href="/">Home</a>`) }));
 const remote = Object.values(P).flat().filter(u => u.startsWith('http')).length;
-console.log(`Built ${pages.length} pages, ${local.size} local photos, ${remote} photos still loading from the old site.`);
+console.log(`Built ${pages.length} pages; ${localHits} photo uses served from img/, ${remote} still loading from the old site.`);

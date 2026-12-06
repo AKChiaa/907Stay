@@ -1,0 +1,39 @@
+# Copies the site's photos from the old WordPress site into img/, so the new site no longer
+# depends on WordPress. Runs when img/SOURCES.txt changes, or by hand (Actions -> Run workflow).
+name: Copy photos from the old site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['img/SOURCES.txt', '.github/workflows/fetch-photos.yml']
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download any photo not saved yet
+        run: |
+          got=0; failed=0
+          while IFS= read -r p || [ -n "$p" ]; do
+            case "$p" in ''|\#*) continue;; esac
+            [ -f "img/$p" ] && continue
+            mkdir -p "img/$(dirname "$p")"
+            if curl -fsSL --retry 3 --max-time 120 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36" \
+                 "https://907stay.com/wp-content/uploads/$p" -o "img/$p" \
+               && file --mime-type -b "img/$p" | grep -q '^image/'; then
+              got=$((got+1)); echo "copied $p ($(du -h "img/$p" | cut -f1))"
+            else
+              rm -f "img/$p"; failed=$((failed+1)); echo "::warning::Could not copy $p"
+            fi
+          done < img/SOURCES.txt
+          echo "Copied $got photo(s); $failed could not be copied."
+      - name: Save them in the repository
+        run: |
+          git config user.name "photo-copy"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img
+          if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
+          git commit -m "Copy photos from the old WordPress site"
+          git push

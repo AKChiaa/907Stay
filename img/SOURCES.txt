@@ -1,0 +1,29 @@
+# Photos the site uses, as paths under https://907stay.com/wp-content/uploads/
+# A GitHub Action copies any that are missing into img/ (same folders). Add a line to copy another.
+2026/01/4f_5_11zon-1.jpg
+2026/01/4f_5_11zon.jpg
+2026/01/Logo.png
+2026/02/2T6A3521-scaled.jpg
+2026/02/626818590_1389455306294378_7508160063040583791_n.jpg
+2026/02/Photo-11.jpg
+2026/02/Photo-161-scaled.jpg
+2026/02/make_the_mountains_have_more_r_Nano_Banana_Pro_81822.jpg
+2026/04/3-Bedroom-Full-Deck.png
+2026/04/Reindeer-farm.jpg
+2026/04/eklutna.jpg
+2026/05/Bathroom.png
+2026/05/Bedroom-scaled.jpg
+2026/05/Deck.png
+2026/05/IMG_3858-scaled.jpg
+2026/05/IMG_3865-scaled.jpg
+2026/05/Living-Room-and-Kitchen-scaled.jpg
+2026/05/Shower.png
+2026/05/living-room-2.png
+2026/08/3-BD-Deck.png
+2026/08/3-Bedroom-Full-Deck.png
+2026/08/IMG_3909-scaled.jpg
+2026/08/IMG_3936-scaled.jpg
+2026/08/Moose.png
+2026/08/aurora-front.jpg.avif
+2026/08/pionner-peak.webp
+2026/08/stay-alaska-pay-in-four-banner-1920.jpg
