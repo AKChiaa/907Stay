@@ -2,12 +2,16 @@
 // Same pages, wording and look as the WordPress site (navy, gold, cream; Playfair Display, Lato,
 // DM Serif Text links; a photo banner with a big title and the booking bar on every page).
 // Every page shares one header and footer from here, so a phone number or a link changes in one place.
-import { mkdirSync, writeFileSync, existsSync, readdirSync, copyFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readdirSync, copyFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dist');
+// The style file's name changes whenever its content does, so browsers never keep an old copy.
+const CSS = readFileSync(join(ROOT, 'src', 'site.css'), 'utf8');
+const CSS_NAME = `site.${createHash('sha256').update(CSS).digest('hex').slice(0, 10)}.css`;
 
 // ---- Settings you may change -------------------------------------------------
 const SITE = {
@@ -95,7 +99,7 @@ function page({ path, title, description, top, cls, body, bookingBar = true, ext
 <link rel="icon" href="${P.logo}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=DM+Serif+Text&family=Lato:wght@300;400;700&family=Playfair+Display:wght@300;500;600&family=Sora:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/${CSS_NAME}">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Stay Alaska', url: SITE.url, telephone: '+1-907-213-1865', email: SITE.email, image: P.auroraFront, address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Palmer', addressRegion: 'AK', postalCode: '99645', addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: 61.44816502712911, longitude: -148.8182240597168 } })}</script>
 ${extraHead}</head><body>
 <header class="sa-hdr" id="saHdr"><div class="sa-hdr-inner">
@@ -490,7 +494,8 @@ ${hero('Policies', 'House rules, terms and privacy.', 'The short list of rules t
 
 // ---------------------------------------------------------------- write
 mkdirSync(join(OUT, 'assets'), { recursive: true });
-copyFileSync(join(ROOT, 'src', 'site.css'), join(OUT, 'assets', 'site.css'));
+writeFileSync(join(OUT, 'assets', CSS_NAME), CSS);
+writeFileSync(join(OUT, 'assets', 'site.css'), CSS); // old name, for anyone still holding it
 if (local.size) { mkdirSync(join(OUT, 'img'), { recursive: true }); for (const f of local) copyFileSync(join(ROOT, 'img', f), join(OUT, 'img', f)); }
 for (const p of pages) {
   const dir = join(OUT, p.path); mkdirSync(dir, { recursive: true });
