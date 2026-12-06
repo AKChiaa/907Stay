@@ -62,6 +62,7 @@ const P = {
   heli: img('2026/02/Photo-161-scaled.jpg'),
   reindeer: img('2026/04/Reindeer-farm.jpg'),
   eklutna: img('2026/04/eklutna.jpg'),
+  bannerStay: img('2026/04/3-Bedroom-Full-Deck.png'),
 };
 
 const NAV = [['/', 'Home'], ['/rooms/', 'Cabins'], ['/reviews/', 'Reviews'], ['/fourpay/', 'Pay in Four'], ['/local-attractions/', 'Nearby'], ['/contact-us/', 'Contact'], ['/guests/', 'Guests']];
@@ -87,7 +88,7 @@ const bookbar = `<div class="sa-bookwrap"><form class="sa-bookbar" action="${SIT
   <input type="hidden" name="src" value="907stay.com">
 </form></div>`;
 
-function page({ path, title, description, top, cls, body, bookingBar = true, extraHead = '' }) {
+function page({ path, title, description, top, cls, body, bookingBar = true, extraHead = '', plain = false }) {
   const nav = NAV.map(([href, label]) => `<a href="${href}"${href === path ? ' class="is-current" aria-current="page"' : ''}>${label}</a>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="en"><head>
@@ -114,7 +115,7 @@ ${nav}
 <div class="sa-hdr-spacer"></div>
 ${banner(top)}
 ${bookingBar ? bookbar : ''}
-<main class="pg ${cls}">
+<main class="${plain ? cls : `pg ${cls}`}">
 ${body}
 </main>
 <footer class="sa-ftr">
@@ -473,6 +474,123 @@ ${hero('Already booked?', 'Everything for your stay, on your phone.', 'The guest
 <div class="gp-card"><h3>Need us?</h3><p>Text <a href="sms:${SITE.phoneHref}">${SITE.phone}</a> any time during your stay.</p></div>
 </div>
 </div></section>` });
+
+// Two-day staycation: the ad landing page for Alaskans. Not in the menu; kept at the same address.
+const slot = (when, h, p, drive) => `<div class="slot"><div class="when">${when}</div><div class="body"><h3>${h}</h3><p>${p}</p>${drive ? `<span class="drive">${drive}</span>` : ''}</div></div>`;
+pages.push({ path: '/alaskan-staycation-special/', title: 'Two-Day Alaska Staycation | Cabins in Palmer, AK', description: 'Alaska residents: 15% off any two nights at our private hot-tub cabins near Palmer, 45 minutes from Anchorage.', cls: 'sc-main', plain: true, top: { title: 'Staycation', photo: P.bannerStay }, body: `
+<div id="sa-2day">
+<div class="shots">
+<div class="shot lead" role="img" aria-label="Cabin exterior at Stay Alaska" style="background-image:url('${P.auroraFront}')"></div>
+<div class="shot" role="img" aria-label="Private outdoor hot tub" style="background-image:url('${P.auroraDeck}')"></div>
+<div class="shot" role="img" aria-label="Cabin deck" style="background-image:url('${P.cabinDeck}')"></div>
+<div class="shot d" role="img" aria-label="Mountain view from the property" style="background-image:url('${P.pioneer}')"></div>
+<div class="shot d" role="img" aria-label="Knik Glacier" style="background-image:url('${P.knik}')"></div>
+</div>
+
+<section class="lede"><div class="wrap">
+<p class="kicker">For people who already live here</p>
+<p class="offer">Alaska residents — 15% off any two nights</p>
+<h1>You don't have to leave the state to leave it all.</h1>
+<p>Four private cabins on ten acres at the mouth of the Knik River valley. Close enough to drive up after work, far enough that nobody can reach you.</p>
+<div class="hero-meta"><span><strong>45 min</strong>from Anchorage</span><span><strong>15 min</strong>to downtown Palmer</span><span><strong>5 min</strong>to the glacier valley</span></div>
+<div class="booknow">
+<h2>Pick your two nights</h2>
+<p>Alaska residents take 15% off two nights booked direct. Call or text <span class="code">${SITE.phone}</span> and we'll set it up — or book online and mention it, and we'll apply the discount before your stay.</p>
+<a class="btn" href="${SITE.book}?src=staycation">Check dates</a>
+</div>
+</div></section>
+
+<section class="intro"><div class="wrap narrow">
+<h2>The trip that doesn't need a plane ticket</h2>
+<p>No tickets, no TSA, no eight hours in the truck to Valdez. You leave Anchorage after work on Friday, stop once for groceries, and you're in your own hot tub before the evening is over — ten acres of quiet around you and nobody else's cabin in sight.</p>
+<p>Every stay is the whole building. Detached, no shared walls, no lobby, no front desk. Two of the one-bedroom cabins sit back in the trees where you won't see another structure; the third opens to the mountains, as does the three-bedroom house. Pick whichever kind of quiet you're after.</p>
+<p>The two days below are a suggestion, not a schedule — you already know this country, so skip whatever you've seen a hundred times.</p>
+</div></section>
+
+<section class="day"><div class="wrap">
+<div class="day-head"><span class="num">Day one</span><h2>Arrive, stock up, slow down</h2></div>
+${slot('Late afternoon', 'Let yourself in', 'Check-in is on your own schedule — you get a door code, not a desk. Drop the bags, take the cover off the hot tub so it\'s ready later, and put the groceries away.')}
+${slot('Early evening', 'Make your one town run', 'Groceries, the liquor store, whatever you forgot on the counter at home, and dinner downtown if you don\'t feel like cooking the first night. Go once, get everything, then leave the truck parked until morning.', '15 minutes')}
+${slot('Dinner', 'Fire up the Traeger', 'Every cabin has its own grill on the deck. Bring something worth an hour of smoke. If you\'d rather skip the cooking entirely, meals can be arranged ahead of your stay — just ask when you book.')}
+${slot('After dark', 'Hot tub, and nothing else', 'Private, outdoors, yours alone. In midsummer "after dark" is a figure of speech — the light holds past midnight, which is its own reason to stay in the water a while longer.')}
+</div></section>
+
+<section id="sa-aurora" aria-label="Aurora forecast">
+<div class="aw">
+<div class="kp"><div class="label" id="sa-kp-label">Tonight</div><div class="val" id="sa-kp-val">—</div><div class="verdict" id="sa-kp-verdict">Checking the forecast</div></div>
+<div>
+<h2 id="sa-a-head">Aurora over the Knik valley</h2>
+<p id="sa-a-copy">Aurora season runs late August through April. On a clear night, turn off the porch lights, get in the hot tub, and look north. We're forty-five minutes from Anchorage, with dark skies and a hot tub to watch from.</p>
+<ul class="nights" id="sa-a-nights"></ul>
+<div class="actions"><a class="btn" href="${SITE.book}?src=staycation-aurora">Check availability</a></div>
+<p class="src">Three-day forecast from the NOAA Space Weather Prediction Center. Kp measures geomagnetic activity, not cloud cover — check the sky forecast too.</p>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  // Hidden from April 20 to August 10, when Alaska skies don't get dark enough.
+  var el=document.getElementById('sa-aurora'), n=new Date(), m=n.getMonth()+1, d=n.getDate();
+  if((m>4||(m===4&&d>=20))&&(m<8||(m===8&&d<=10))){el.classList.add('off');return;}
+  var TZ='America/Anchorage';
+  function ak(dt){var o={};new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(dt).forEach(function(p){o[p.type]=p.value});return{date:o.year+'-'+o.month+'-'+o.day,hour:parseInt(o.hour,10)%24};}
+  function shift(s,k){var p=s.split('-'),t=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10);}
+  function label(s){var t=ak(new Date()).date;if(s===t)return'Tonight';if(s===shift(t,1))return'Tomorrow';var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12)).toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});}
+  var V=[[6,'Excellent odds','A major storm is forecast. If it’s clear, get in the hot tub and look up. Displays can fill the whole sky.'],[5,'Strong odds','Storm-level activity. Expect a real show overhead on a clear night, not just a glow on the horizon.'],[4,'Good odds','Active enough to see from the cabins on a clear night, usually as arcs across the northern sky. Worth staying up for.'],[3,'Fair odds','A faint arc low on the northern horizon is likely if it’s clear. Give your eyes 20 minutes in the dark to adjust.'],[2,'Low odds','Quiet conditions forecast. A camera may pick up more than your eyes will. Activity can jump with little warning, so it is worth a look.'],[0,'Long shot','Very quiet forecast. The sky here is dark and away from town lights, so it’s still worth a look before bed.']];
+  function verdict(kp){for(var i=0;i<V.length;i++)if(kp>=V[i][0])return V[i];return V[V.length-1];}
+  // No fetch options on purpose: {cache:'no-store'} makes NOAA refuse the request.
+  fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+    var recs=[];
+    if(Array.isArray(data[0])){var h=data[0].map(function(x){return String(x).toLowerCase()}),iT=h.indexOf('time_tag'),iK=h.indexOf('kp');if(iT<0)iT=0;if(iK<0)iK=1;data.slice(1).forEach(function(r){recs.push({t:r[iT],k:r[iK]})});}
+    else data.forEach(function(o){recs.push({t:o.time_tag,k:(o.kp!==undefined?o.kp:o.kp_index)})});
+    var nights={};
+    recs.forEach(function(r){var kp=parseFloat(r.k);if(isNaN(kp))return;var raw=String(r.t).replace(' ','T');if(!/(Z|[+-]\\d\\d:?\\d\\d)$/.test(raw))raw+='Z';var t=new Date(raw);if(isNaN(t))return;var a=ak(t),key=a.hour>=20?a.date:(a.hour<6?shift(a.date,-1):null);if(!key)return;if(!(key in nights)||kp>nights[key])nights[key]=kp;});
+    var today=ak(new Date()).date, keys=Object.keys(nights).filter(function(k){return k>=today}).sort().slice(0,3);
+    if(!keys.length)throw 0;
+    var first=nights[keys[0]],v=verdict(first),r1=function(x){return Math.round(x*10)/10};
+    document.getElementById('sa-kp-label').textContent=label(keys[0]);
+    document.getElementById('sa-kp-val').textContent='Kp '+r1(first);
+    document.getElementById('sa-kp-verdict').textContent=v[1];
+    document.getElementById('sa-a-copy').textContent=v[2]+' We’re forty-five minutes from Anchorage, with dark skies and a hot tub to watch from.';
+    if(keys.some(function(k){return nights[k]>=5}))document.getElementById('sa-a-head').textContent='The next few nights look good';
+    document.getElementById('sa-a-nights').innerHTML=keys.map(function(k){return '<li><div class="d">'+label(k)+'</div><div class="k">Kp '+r1(nights[k])+'</div></li>'}).join('');
+  }).catch(function(){document.getElementById('sa-kp-val').textContent='';document.getElementById('sa-kp-verdict').textContent='';document.getElementById('sa-kp-label').textContent='Aurora season';});
+})();
+</script>
+
+<div class="band" role="img" aria-label="Aurora View Stay" style="background-image:url('${P.auroraFront}')"></div>
+
+<section class="day"><div class="wrap">
+<div class="day-head"><span class="num">Day two</span><h2>Everything worth seeing is close</h2></div>
+${slot('Morning', 'Coffee on the deck', 'Guests regularly watch moose and calves cross the property before breakfast. Owls, porcupines and bats at dusk. Bring the good camera and stay put for a while — the wildlife comes to you here.')}
+${slot('Mid-morning', 'Pioneer Peak, eight minutes out', 'You already know what the trail is. The difference is starting it eight minutes from your bed instead of ninety minutes from your house — first car in the lot, and the hot tub waiting when your knees are done.', '8 minutes to the trailhead')}
+${slot('Midday', 'Drive the valley you keep meaning to drive', 'Five minutes out our road the country opens into braided river and ice, and the pavement runs out at Alaska Glacier Lodge. Most Alaskans have flown over the Knik and never once driven up to look at it from the ground. Alaska Helicopter Tours flies out of the basecamp there — same five minutes from your door — if you\'ve got out-of-town guests to impress or you\'ve never set foot on the ice.', '5 minutes')}
+${slot('Afternoon', 'Pick one: reindeer or the pass', 'With kids, the Reindeer Farm is the easy win — you feed them by hand. Without kids, keep driving to Hatcher Pass for alpine tundra, old mine buildings and a long slow road above treeline.', '15 min · 1 hour')}
+${slot('Evening', 'Back to the deck', 'Second night, same grill, same hot tub, less driving. This is the part people say they wish they\'d booked more of.')}
+</div></section>
+
+<section class="included"><div class="wrap">
+<h2>Already in the cabin</h2>
+<p>Nothing on this list is an upgrade or an add-on.</p>
+<div class="grid">
+${[['A private hot tub', 'Outdoors, at every unit, not shared with another guest.'], ['A Traeger grill', 'On your own deck, with room to cook for the whole group.'], ['Starlink wifi', 'Fast enough to work from, if the weekend has to stretch to Monday.'], ['A 75-inch TV', 'Log into your own streaming accounts and put the game on. Nobody here is fighting you for the remote.'], ['Trees or mountains', 'Two cabins tucked into forest, one open to the peaks, and a three-bedroom house with the mountain view.'], ['Self check-in', 'Arrive at 9pm or 1am. The code works either way.'], ['Housekeeping', 'Every other day, only if you want it.']].map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('')}
+</div>
+</div></section>
+
+<section class="swaps"><div class="wrap">
+<h2>Or reshape it entirely</h2>
+<ul class="swap-list">
+${[['Two days, truck parked', 'Cooler loaded before you leave town, and the vehicle doesn\'t move again until checkout. Deck, grill, hot tub, repeat. This is the one most people wish they\'d booked.'], ['Put the visitors here', 'When family flies up and your house is already full, give them a cabin fifteen minutes from Palmer instead of a hotel room in Anchorage. They get the Alaska they came for; you get your living room back at night.'], ['Two couples, two cabins', 'Book two of the one-bedrooms. Everyone gets their own hot tub and their own quiet, and you still cook dinner together — take one in the trees and one on the open side if you can\'t agree on a view.'], ['Football all weekend', 'Sign into your own streaming apps on the 75-inch, cook on the Traeger between games, and get in the hot tub at halftime. Nobody\'s schedule but yours.'], ['Midweek if your schedule bends', 'The 15% is good on any two nights, but weekends book out first — especially the one-bedrooms. A Tuesday to Thursday stay is easier to get, quieter, and the trailheads are empty.']].map(([h, p]) => `<li><strong>${h}</strong><p>${p}</p></li>`).join('')}
+</ul>
+</div></section>
+
+<section class="cta" style="--cta-photo:url('${P.cabinDeck}')"><div class="wrap">
+<h2>Two days is enough. Take them.</h2>
+<p>Alaska residents: two nights, 15% off, direct only. Call or text <span class="code">${SITE.phone}</span>, or book online and tell us you're local. It's simpler to deal with a neighbor than a call center when plans change.</p>
+<a class="btn" href="${SITE.book}?src=staycation">Check dates</a>
+<p class="fineprint">Stay Alaska · ${SITE.street}, ${SITE.city}</p>
+</div></section>
+</div>` });
 
 const HOUSE_RULES = ['No pets.', 'Septic system: flush only human waste and toilet paper. Never flush tampons or sanitary products, any wipes (even "flushable"), paper towels, cotton swabs or balls, dental floss, wrappers or diapers. A trash can is in every bathroom. Plumbing or septic service caused by prohibited items costs a $700 minimum, more if repairs cost more.', 'No more guests than the booking allows.', 'Check-in from 4:00 PM, check-out by 11:00 AM (Alaska time).', 'No-shows are charged 100% of the reservation.'];
 pages.push({ path: '/policies/', title: 'House Rules, Terms & Privacy | Stay Alaska', description: 'House rules, cancellation policy, terms and privacy policy for Stay Alaska cabins near Palmer, Alaska.', cls: 'gp-page', bookingBar: false, top: { title: 'Policies', photo: P.auroraDeck2 }, body: `
