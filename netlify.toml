@@ -1,0 +1,18 @@
+[build]
+  command = "node src/build.mjs"
+  publish = "dist"
+
+# Old WordPress addresses keep working
+[[redirects]]
+  from = "/reserve"
+  to = "/reserve/"
+  status = 301
+[[redirects]]
+  from = "/wp-content/uploads/*"
+  to = "https://907stay.com/wp-content/uploads/:splat"
+  status = 302
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
