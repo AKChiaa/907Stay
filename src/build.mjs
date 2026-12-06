@@ -34,6 +34,8 @@ const SITE = {
 // A GitHub Action (.github/workflows/fetch-photos.yml) copies them in from img/SOURCES.txt.
 let localHits = 0;
 const img = (wpPath) => {
+  // a web-sized copy (made by tools/optimize_images.py) wins over the full-size original
+  if (existsSync(join(ROOT, 'img', wpPath + '.webp'))) { localHits++; return `/img/${wpPath}.webp`; }
   if (existsSync(join(ROOT, 'img', wpPath))) { localHits++; return `/img/${wpPath}`; }
   return `https://907stay.com/wp-content/uploads/${wpPath}`;
 };
@@ -618,7 +620,7 @@ ${hero('Policies', 'House rules, terms and privacy.', 'The short list of rules t
 mkdirSync(join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, 'assets', CSS_NAME), CSS);
 writeFileSync(join(OUT, 'assets', 'site.css'), CSS); // old name, for anyone still holding it
-if (existsSync(join(ROOT, 'img'))) cpSync(join(ROOT, 'img'), join(OUT, 'img'), { recursive: true, filter: (f) => !f.endsWith('SOURCES.txt') });
+if (existsSync(join(ROOT, 'img'))) cpSync(join(ROOT, 'img'), join(OUT, 'img'), { recursive: true, filter: (f) => !f.endsWith('SOURCES.txt') && !existsSync(f + '.webp') }); // originals stay in the repo; the site ships the web copies
 for (const p of pages) {
   const dir = join(OUT, p.path); mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), page(p));
