@@ -17,6 +17,7 @@ const CSS_NAME = `site.${createHash('sha256').update(CSS).digest('hex').slice(0,
 const SITE = {
   url: 'https://907stay.com',
   book: 'https://stayalaskapms.netlify.app/book/',      // the new booking page
+  pms: 'https://stayalaskapms.netlify.app',             // photo library (Admin → Photos)
   guestApp: 'https://stayalaska.netlify.app/',          // the guest app
   phone: '(855) 507-7829', phoneHref: '+18555077829',   // toll-free; calls ring through to the owner
   ga4: 'G-WKTEQ8341S',          // Google Analytics (same property as before)
@@ -326,7 +327,7 @@ ${[[P.knik, 'Knik Glacier', 'https://www.knikglacier.com/', 'Guided tours or sel
 
 <div class="hm-cta">${cta('Book direct and skip the service fee.', 'Our peak weeks sold out through July and August last summer. Reserve straight with us — same cabins, no platform markup.', `${btnBook()}<a class="btn btn-ghost" href="/fourpay/">Pay in Four</a>`)}</div>` });
 
-const gallery = (shots) => `<div class="rm-gallery">${shots.map(([src, alt]) => `<button class="rm-shot" type="button" data-full="${src}" aria-label="Enlarge: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button>`).join('')}</div>`;
+const gallery = (shots, set = '') => `<div class="rm-gallery"${set ? ` data-set="${set}"` : ''}>${shots.map(([src, alt]) => `<button class="rm-shot" type="button" data-full="${src}" aria-label="Enlarge: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button>`).join('')}</div>`;
 const specs = (s) => `<div class="rm-specs">${s.map(([n, l]) => `<div class="rm-spec"><span class="rm-spec-num">${n}</span><span class="rm-spec-label">${l}</span></div>`).join('')}</div>`;
 pages.push({ path: '/rooms/', title: 'Alaska Cabin Rentals near Palmer — 1 & 3 Bedroom | Stay Alaska', description: 'A three-bedroom house and three one-bedroom cabins near Palmer, Alaska, each with a private jacuzzi and Traeger grill.', cls: 'rm-page', top: { title: 'Stays', photo: P.bannerRooms }, body: `
 ${hero('The Cabins', 'Four cabins. One quiet property.', 'A three-bedroom house and three one-bedroom cabins, spaced out on a wooded property in the Mat-Su Valley — 45 minutes from the Anchorage airport, 15 from downtown Palmer. You get the whole building to yourself. No shared walls, no lobby, no front desk.')}
@@ -343,7 +344,7 @@ ${hero('The Cabins', 'Four cabins. One quiet property.', 'A three-bedroom house 
 ${specs([['3', 'Bedrooms'], ['2', 'Full baths'], ['7', 'Sleeps'], ['1,500', 'Square feet']])}
 ${dash(['Three separate bedrooms — a king and two full beds', 'Two full bathrooms', 'Fully equipped kitchen, washer and dryer', 'Open living and dining area', 'Wraparound private deck', 'Jacuzzi under an open Alaskan sky', 'Traeger grill for cooking outside', 'Quiet, wooded surroundings — wildlife is routine'], 'rm-feats')}
 <div class="rm-book-row"><a class="btn btn-primary" href="${SITE.book}">Check dates &amp; rates</a><p class="rm-book-note">Booking direct — no platform service fee.</p></div>
-${gallery([[P.auroraFront, 'Aurora View Stay from the front'], [P.auroraDeck, 'The wraparound deck and hot tub'], [P.auroraDeck2, 'Deck with a mountain view'], [P.aurora1, 'Inside Aurora View Stay'], [P.aurora2, 'Inside Aurora View Stay']])}
+${gallery([[P.auroraFront, 'Aurora View Stay from the front'], [P.auroraDeck, 'The wraparound deck and hot tub'], [P.auroraDeck2, 'Deck with a mountain view'], [P.aurora1, 'Inside Aurora View Stay'], [P.aurora2, 'Inside Aurora View Stay']], '3B1')}
 </div></section>
 
 <section class="rm-unit" id="cabins"><div class="wrap">
@@ -354,14 +355,19 @@ ${gallery([[P.auroraFront, 'Aurora View Stay from the front'], [P.auroraDeck, 'T
 ${specs([['1', 'Bedroom'], ['1', 'Full bath'], ['4', 'Sleeps'], ['750', 'Square feet']])}
 ${dash(['One queen bedroom, plus two twin rollaways in the living area', 'Full bathroom with a walk-in shower', 'Private deck of its own', 'Jacuzzi just outside the door', 'Set back in the woods for privacy', 'Good for couples, and for families of four'], 'rm-feats')}
 <div class="rm-book-row"><a class="btn btn-primary" href="${SITE.book}">Check dates &amp; rates</a><p class="rm-book-note">Three cabins available — booking direct, no platform service fee.</p></div>
-${gallery([[P.cabinLiving, 'Living room and kitchen'], [P.cabinBed, 'Queen bedroom'], [P.cabinDeck, 'Private deck and hot tub'], [P.cabinLiving2, 'Living area'], [P.cabinShower, 'Walk-in shower'], [P.cabin1, 'Cabin interior'], [P.cabin2, 'Cabin interior'], [P.cabinBath, 'Bathroom'], [P.cabinFb, 'The cabins in the trees']])}
+${gallery([[P.cabinLiving, 'Living room and kitchen'], [P.cabinBed, 'Queen bedroom'], [P.cabinDeck, 'Private deck and hot tub'], [P.cabinLiving2, 'Living area'], [P.cabinShower, 'Walk-in shower'], [P.cabin1, 'Cabin interior'], [P.cabin2, 'Cabin interior'], [P.cabinBath, 'Bathroom'], [P.cabinFb, 'The cabins in the trees']], '1B1')}
 </div></section>
 
 ${cta('Book the one you want, early.', 'Our peak weeks sold out through July and August last summer. For stays between May and September 2027, 25% holds the cabin and the rest is split across three later payments.', `${btnBook()}<a class="btn btn-ghost" href="/fourpay/">How Pay in Four works</a>`)}
 <div class="rm-lb" id="rmLb" role="dialog" aria-modal="true" aria-label="Photo"><button class="rm-lb-close" type="button" aria-label="Close">×</button><img alt=""></div>
 <script>
 (function(){var lb=document.getElementById('rmLb'),im=lb.querySelector('img');
-document.querySelectorAll('.rm-shot').forEach(function(b){b.addEventListener('click',function(){im.src=b.dataset.full;im.alt=b.querySelector('img').alt;lb.classList.add('is-open');});});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rm-shot');if(!b)return;im.src=b.dataset.full;im.alt=b.querySelector('img').alt;lb.classList.add('is-open');});
+// Photos edited in the reservation system (Admin → Photos) replace the built-in gallery.
+var esc=function(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+fetch('${SITE.pms}/api/public/photos').then(function(r){return r.ok?r.json():{};}).then(function(sets){
+document.querySelectorAll('.rm-gallery[data-set]').forEach(function(g){var s=sets&&sets[g.dataset.set];if(!s||!s.edited||!s.photos||!s.photos.length)return;
+g.innerHTML=s.photos.map(function(p){return '<button class="rm-shot" type="button" data-full="'+esc(p.src)+'" aria-label="Enlarge: '+esc(p.caption)+'"><img src="'+esc(p.sm)+'" alt="'+esc(p.caption)+'" loading="lazy"></button>';}).join('');});}).catch(function(){});
 lb.addEventListener('click',function(e){if(e.target!==im)lb.classList.remove('is-open');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('is-open');});})();
 </script>` });
