@@ -111,6 +111,9 @@ function page({ path, title, description, top, cls, body, bookingBar = true, ext
 <script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.ga4}',{linker:{domains:['907stay.com','907stay.netlify.app','stayalaskapms.netlify.app']}});</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${SITE.clarity}");</script>
+<!-- Our own analytics (Stay Alaska back office → Reports → Website traffic) -->
+<script>window.sa=window.sa||function(){(window.sa.q=window.sa.q||[]).push(arguments)};</script>
+<script src="${new URL(SITE.book).origin}/assets/sa.js" data-site="www" async></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Stay Alaska', url: SITE.url, telephone: '+1-855-507-7829', email: SITE.email, image: P.auroraFront, address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Palmer', addressRegion: 'AK', postalCode: '99645', addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: 61.44816502712911, longitude: -148.8182240597168 } })}</script>
 ${extraHead}</head><body>
 <header class="sa-hdr" id="saHdr"><div class="sa-hdr-inner">
