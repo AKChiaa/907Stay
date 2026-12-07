@@ -7,10 +7,12 @@
   from = "/reserve"
   to = "/reserve/"
   status = 301
+# Old WordPress image addresses (linked from elsewhere) go to the copies in /img.
+# (They used to point back at 907stay.com, which would loop once the domain moves here.)
 [[redirects]]
   from = "/wp-content/uploads/*"
-  to = "https://907stay.com/wp-content/uploads/:splat"
-  status = 302
+  to = "/img/:splat"
+  status = 301
 
 # Named style files (site.<hash>.css) never change, so they can be kept a long time.
 [[headers]]
