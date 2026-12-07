@@ -114,6 +114,7 @@ function page({ path, title, description, top, cls, body, bookingBar = true, ext
 <!-- Our own analytics (Stay Alaska back office → Reports → Website traffic) -->
 <script>window.sa=window.sa||function(){(window.sa.q=window.sa.q||[]).push(arguments)};</script>
 <script src="${new URL(SITE.book).origin}/assets/sa.js" data-site="www" async></script>
+<script src="${new URL(SITE.book).origin}/assets/chat.js" data-site="www" async></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Stay Alaska', url: SITE.url, telephone: '+1-855-507-7829', email: SITE.email, image: P.auroraFront, address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Palmer', addressRegion: 'AK', postalCode: '99645', addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: 61.44816502712911, longitude: -148.8182240597168 } })}</script>
 ${extraHead}</head><body>
 <header class="sa-hdr" id="saHdr"><div class="sa-hdr-inner">
