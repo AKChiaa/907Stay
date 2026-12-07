@@ -18,8 +18,9 @@ const SITE = {
   url: 'https://907stay.com',
   book: 'https://stayalaskapms.netlify.app/book/',      // the new booking page
   guestApp: 'https://stayalaska.netlify.app/',          // the guest app
-  phone: '(907) 213-1865', phoneHref: '+19072131865',
-  tollFree: '(877) 907-7829',
+  phone: '(855) 507-7829', phoneHref: '+18555077829',   // toll-free; calls ring through to the owner
+  ga4: 'G-WKTEQ8341S',          // Google Analytics (same property as before)
+  clarity: 'zbqjq9s97f',        // Microsoft Clarity project
   email: 'info@907stay.com',
   street: '11245 S Nystrom Way', city: 'Palmer, AK 99645',
   maps: 'https://www.google.com/maps/place/11245+S+Nystrom+Wy,+Palmer,+AK+99645/',
@@ -107,7 +108,10 @@ function page({ path, title, description, top, cls, body, bookingBar = true, ext
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=DM+Serif+Text&family=Lato:wght@300;400;700&family=Playfair+Display:wght@300;500;600&family=Sora:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/${CSS_NAME}">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Stay Alaska', url: SITE.url, telephone: '+1-907-213-1865', email: SITE.email, image: P.auroraFront, address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Palmer', addressRegion: 'AK', postalCode: '99645', addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: 61.44816502712911, longitude: -148.8182240597168 } })}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.ga4}',{linker:{domains:['907stay.com','907stay.netlify.app','stayalaskapms.netlify.app']}});</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${SITE.clarity}");</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Stay Alaska', url: SITE.url, telephone: '+1-855-507-7829', email: SITE.email, image: P.auroraFront, address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Palmer', addressRegion: 'AK', postalCode: '99645', addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: 61.44816502712911, longitude: -148.8182240597168 } })}</script>
 ${extraHead}</head><body>
 <header class="sa-hdr" id="saHdr"><div class="sa-hdr-inner">
 <a class="sa-logo" href="/"><img src="${P.logo}" alt="Stay Alaska" width="1536" height="1024"></a>
@@ -159,6 +163,12 @@ ${body}
   btn.addEventListener('click',function(){var open=hdr.classList.toggle('is-open');btn.setAttribute('aria-expanded',open?'true':'false');});
   document.addEventListener('click',function(e){if(hdr.classList.contains('is-open')&&!hdr.contains(e.target)){hdr.classList.remove('is-open');btn.setAttribute('aria-expanded','false');}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){hdr.classList.remove('is-open');btn.setAttribute('aria-expanded','false');}});
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a');if(!l||!window.gtag)return;var h=l.getAttribute('href')||'';
+    if(h.indexOf('/book/')>-1)gtag('event','book_click',{link_text:(l.textContent||'').trim().slice(0,40),page:location.pathname});
+    else if(h.indexOf('tel:')===0)gtag('event','phone_click',{page:location.pathname});
+    else if(h.indexOf('sms:')===0)gtag('event','text_click',{page:location.pathname});
+    else if(h.indexOf('mailto:')===0)gtag('event','email_click',{page:location.pathname});});
+  var f=document.querySelector('.sa-bookbar');if(f)f.addEventListener('submit',function(){if(window.gtag)gtag('event','book_click',{link_text:'booking bar',page:location.pathname});});
   var a=document.getElementById('bci'),b=document.getElementById('bco');
   if(a&&b){var iso=function(d){return d.toISOString().slice(0,10)};a.min=iso(new Date());
     a.addEventListener('change',function(){var d=new Date(a.value+'T12:00');d.setDate(d.getDate()+1);b.min=iso(d);if(!b.value||b.value<=a.value)b.value=iso(d);});}
@@ -442,7 +452,7 @@ ${hero('Contact', 'Ask us anything before you book.', 'Questions about which cab
 <h2 class="h2">Three ways to reach us.</h2>
 <div class="ct-grid">
 <div class="ct-card"><h3>Text</h3><a class="ct-big" href="sms:${SITE.phoneHref}">${SITE.phone}</a><p>Fastest way to get us. Good for quick questions about availability or directions.</p></div>
-<div class="ct-card"><h3>Call</h3><a class="ct-big" href="tel:${SITE.phoneHref}">${SITE.phone}</a><p>Same number — call or text, whichever you prefer.</p><p class="ct-alt">Toll-free: ${SITE.tollFree}</p></div>
+<div class="ct-card"><h3>Call</h3><a class="ct-big" href="tel:${SITE.phoneHref}">${SITE.phone}</a><p>Same number, toll-free — call or text, whichever you prefer.</p></div>
 <div class="ct-card"><h3>Email</h3><a class="ct-big" href="mailto:${SITE.email}">${SITE.email}</a><p>Best for longer questions, group bookings, or anything you'd like in writing.</p></div>
 </div>
 </div></section>
