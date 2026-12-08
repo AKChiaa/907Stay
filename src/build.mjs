@@ -82,7 +82,7 @@ const btnBook = (label = 'Check availability') => `<a class="btn btn-primary" hr
 function banner({ title, photo, slides, map }) {
   if (map) return `<iframe class="sa-banner-map" src="${SITE.mapEmbed}" title="Map: Stay Alaska, ${SITE.street}, Palmer" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
   const bg = slides ? slides.map(s => `<div class="sa-slide" style="background-image:url('${s}')"></div>`).join('') : '';
-  return `<section class="sa-banner"${photo ? ` style="background-image:url('${photo}')"` : ''}>${bg}${title ? `<h1>${title}</h1>` : ''}</section>`;
+  return `<section class="sa-banner"${photo ? ` style="background-image:url('${photo}')"` : ''}>${bg}${title ? `<p class="sa-banner-title">${title}</p>` : ''}</section>`;
 }
 
 // The booking bar under every banner. It opens the booking page with the dates already searched.
@@ -96,15 +96,26 @@ const bookbar = `<div class="sa-bookwrap"><form class="sa-bookbar" action="${SIT
   <input type="hidden" name="src" value="907stay.com">
 </form></div>`;
 
-function page({ path, title, description, top, cls, body, bookingBar = true, extraHead = '', plain = false }) {
+const abs = (u) => /^https?:/.test(u) ? u : SITE.url + u;
+// Structured data for Google: the business, where it is, what it offers, and its social profiles
+const LD = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id': SITE.url + '/#business', name: 'Stay Alaska', url: SITE.url + '/',
+  description: 'Four modern cabins with private hot tubs near Palmer, Alaska, about an hour from Anchorage.',
+  telephone: '+1-855-507-7829', email: SITE.email, image: [abs(P.auroraFront)], logo: abs(P.logo), priceRange: '$$',
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Palmer', addressRegion: 'AK', postalCode: '99645', addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: 61.448165, longitude: -148.818224 },
+  hasMap: 'https://www.google.com/maps/place/?q=place_id:ChIJAc0zG4X_yFYRcyP0vcvWl5I',
+  checkinTime: '16:00', checkoutTime: '11:00', numberOfRooms: 4, petsAllowed: false,
+  amenityFeature: ['Private hot tub', 'Free Wi-Fi (Starlink)', 'Kitchen', 'Grill', 'Air conditioning', 'Self check-in', 'Free parking'].map(name => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+  sameAs: [SITE.facebook, SITE.instagram] };
+function page({ path, title, description, top, cls, body, bookingBar = true, extraHead = '', plain = false, noindex = false }) {
   const nav = NAV.map(([href, label]) => `<a href="${href}"${href === path ? ' class="is-current" aria-current="page"' : ''}>${label}</a>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE.url}${path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Stay Alaska"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${P.auroraFront}"><meta property="og:url" content="${SITE.url}${path}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${path}">`}
+<meta property="og:type" content="website"><meta property="og:site_name" content="Stay Alaska"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${abs(P.auroraFront)}"><meta property="og:url" content="${SITE.url}${path}">
 <link rel="icon" href="${P.logo}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&family=DM+Serif+Text&family=Lato:wght@300;400;700&family=Playfair+Display:wght@300;500;600&family=Sora:wght@900&display=swap" rel="stylesheet">
@@ -116,7 +127,7 @@ function page({ path, title, description, top, cls, body, bookingBar = true, ext
 <script>window.sa=window.sa||function(){(window.sa.q=window.sa.q||[]).push(arguments)};</script>
 <script src="${new URL(SITE.book).origin}/assets/sa.js" data-site="www" async></script>
 <script src="${new URL(SITE.book).origin}/assets/chat.js" data-site="www" async></script>
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Stay Alaska', url: SITE.url, telephone: '+1-855-507-7829', email: SITE.email, image: P.auroraFront, address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: 'Palmer', addressRegion: 'AK', postalCode: '99645', addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: 61.44816502712911, longitude: -148.8182240597168 } })}</script>
+<script type="application/ld+json">${JSON.stringify(LD)}</script>
 ${extraHead}</head><body>
 <header class="sa-hdr" id="saHdr"><div class="sa-hdr-inner">
 <a class="sa-logo" href="/"><img src="${P.logo}" alt="Stay Alaska" width="1536" height="1024"></a>
@@ -647,9 +658,9 @@ for (const p of pages) {
 }
 // /reserve sends people straight to the booking page
 mkdirSync(join(OUT, 'reserve'), { recursive: true });
-writeFileSync(join(OUT, 'reserve', 'index.html'), `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${SITE.book}"><title>Reserve | Stay Alaska</title><p>Taking you to <a href="${SITE.book}">our booking page</a>…</p>`);
+writeFileSync(join(OUT, 'reserve', 'index.html'), `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${SITE.book}"><meta name="robots" content="noindex"><title>Reserve | Stay Alaska</title><p>Taking you to <a href="${SITE.book}">our booking page</a>…</p>`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p => `<url><loc>${SITE.url}${p.path}</loc></url>`).join('')}</urlset>\n`);
-writeFileSync(join(OUT, '404.html'), page({ path: '/404', title: 'Page not found | Stay Alaska', description: 'This page has moved.', cls: 'gp-page', bookingBar: false, top: { title: 'Page not found', photo: P.bannerHome }, body: hero('404', 'That page moved.', 'Everything from the old site is still here — try the menu above.', `${btnBook()}<a class="btn btn-ghost" href="/">Home</a>`) }));
+writeFileSync(join(OUT, '404.html'), page({ noindex: true, path: '/404', title: 'Page not found | Stay Alaska', description: 'This page has moved.', cls: 'gp-page', bookingBar: false, top: { title: 'Page not found', photo: P.bannerHome }, body: hero('404', 'That page moved.', 'Everything from the old site is still here — try the menu above.', `${btnBook()}<a class="btn btn-ghost" href="/">Home</a>`) }));
 const remote = Object.values(P).flat().filter(u => u.startsWith('http')).length;
 console.log(`Built ${pages.length} pages; ${localHits} photo uses served from img/, ${remote} still loading from the old site.`);
