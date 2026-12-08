@@ -438,13 +438,13 @@ ${cta('Pick your dates while the calendar is open.', 'Our peak weeks sold out th
 
 // Partner program: for tour operators and venues we invite by email. Not in the menu, not in Google.
 const JOIN = `mailto:${SITE.email}?subject=${encodeURIComponent('Stay Alaska partner program')}&body=${encodeURIComponent('Business name:\nContact name:\nEmail for statements:\nWebsite:\n')}`;
-pages.push({ path: '/partners/', noindex: true, bookingBar: false, title: 'Partner Program for Tour Operators | Stay Alaska', description: 'Put a free Stay Alaska booking widget on your website and earn 8% of room revenue on every stay your customers book.', cls: 'p4-page pt-page', top: { title: 'Partner Program', photo: P.knik2 }, body: `
+pages.push({ path: '/partners/', noindex: true, bookingBar: false, title: 'Partner Program for Tour Operators | Stay Alaska', description: 'Put a free Stay Alaska booking widget on your website and earn 8% of room revenue on every stay your customers book.', cls: 'p4-page pt-page', top: { title: 'Partner Program', photo: P.slides[2] }, body: `
 ${hero('For Mat-Su tour operators and venues', 'Send your guests to stay. Earn 8%.', 'Your customers need somewhere to sleep the night before or after their trip. Put our free booking widget on your website, and you earn 8% of the room revenue on every stay that comes through you. We handle everything else.', `<a class="btn btn-primary" href="${JOIN}">Join the program</a><a class="btn btn-ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>`)}
-<section class="pt-demo"><div class="wrap pt-demo-grid">
-<div><p class="eyebrow">The widget</p><h2>This is what your visitors see.</h2>
-<p class="pt-lede">A small search box that fits on any page. Your customers pick their dates and guests, and our booking page opens with everything filled in. Try it: it works exactly as it will on your site.</p>
-${dash(['<b>Search box:</b> fits anywhere, opens our booking page in a new tab', '<b>Full booking engine:</b> the whole booking page, payment included, inside your site', '<b>Plain link:</b> for a button, a confirmation email or a social post'])}</div>
-<div class="pt-demo-box"><div id="ptWidget"></div><script src="${new URL(SITE.book).origin}/widget.js" data-demo="1" data-target="#ptWidget" data-title="Where to stay near Palmer" async></script></div>
+<section class="pt-demo"><div class="wrap">
+<div class="pt-demo-head"><div><p class="eyebrow">The booking engine</p><h2>This is what your visitors see.</h2>
+<p class="pt-lede">The full booking engine sits right inside your website: your customers see the cabins and photos, pick their dates and book without leaving your page. Try it below. It works exactly as it will on your site.</p></div>
+${dash(['<b>Full booking engine:</b> the whole booking page, payment included, inside your site (shown here)', '<b>Search box:</b> a compact version that fits in a sidebar and opens our booking page', '<b>Plain link:</b> for a button, a confirmation email or a social post'])}</div>
+<div class="pt-demo-box"><div id="ptWidget"></div><script src="${new URL(SITE.book).origin}/widget.js" data-demo="1" data-mode="full" data-target="#ptWidget" async></script></div>
 </div></section>
 <section class="p4-sched"><div class="wrap">
 <p class="eyebrow">How it works</p>
