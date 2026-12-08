@@ -170,7 +170,7 @@ ${body}
 </div>
 <div class="sa-ftr-wrap sa-ftr-bottom">
 <span>© ${new Date().getFullYear()} Stay Alaska. All rights reserved.</span>
-<span><a href="/contact-us/">Contact</a> · <a href="${SITE.book}">Reservations</a> · <a href="/policies/">Policies</a></span>
+<span><a href="/contact-us/">Contact</a> · <a href="${SITE.book}">Reservations</a> · <a href="/partners/">Partner program</a> · <a href="/policies/">Policies</a></span>
 </div>
 </footer>
 <script>
@@ -436,9 +436,9 @@ ${[['What if I cancel?', 'Cancel any time up to 30 days before arrival and every
 </div></section>
 ${cta('Pick your dates while the calendar is open.', 'Our peak weeks sold out through July and August last summer. Booking early is how you get the cabin you want — and 25% is all it takes to hold it.', `${btnBook()}<a class="btn btn-ghost" href="/reviews/">Read guest reviews</a>`, 'Available on stays May 1 – September 20, 2027, booked at least 181 days in advance. Payments are charged automatically to the card on file, and we\'ll email you before each one. Cancel up to 30 days before arrival for a full refund, deposit included.')}` });
 
-// Partner program: for tour operators and venues we invite by email. Not in the menu, not in Google.
+// Partner program: for tour operators and venues. Linked from the footer.
 const JOIN = `mailto:${SITE.email}?subject=${encodeURIComponent('Stay Alaska partner program')}&body=${encodeURIComponent('Business name:\nContact name:\nEmail for statements:\nWebsite:\n')}`;
-pages.push({ path: '/partners/', noindex: true, bookingBar: false, title: 'Partner Program for Tour Operators | Stay Alaska', description: 'Put a free Stay Alaska booking widget on your website and earn 8% of room revenue on every stay your customers book.', cls: 'p4-page pt-page', top: { title: 'Partner Program', photo: P.slides[2] }, body: `
+pages.push({ path: '/partners/', bookingBar: false, title: 'Partner Program for Tour Operators | Stay Alaska', description: 'Put a free Stay Alaska booking widget on your website and earn 8% of room revenue on every stay your customers book.', cls: 'p4-page pt-page', top: { title: 'Partner Program', photo: P.slides[2] }, body: `
 ${hero('For Mat-Su tour operators and venues', 'Send your guests to stay. Earn 8%.', 'Your customers need somewhere to sleep the night before or after their trip. Put our free booking widget on your website, and you earn 8% of the room revenue on every stay that comes through you. We handle everything else.', `<a class="btn btn-primary" href="${JOIN}">Join the program</a><a class="btn btn-ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>`)}
 <section class="pt-demo"><div class="wrap">
 <div class="pt-demo-head"><div><p class="eyebrow">The booking engine</p><h2>This is what your visitors see.</h2>
