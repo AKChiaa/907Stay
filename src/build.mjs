@@ -436,6 +436,56 @@ ${[['What if I cancel?', 'Cancel any time up to 30 days before arrival and every
 </div></section>
 ${cta('Pick your dates while the calendar is open.', 'Our peak weeks sold out through July and August last summer. Booking early is how you get the cabin you want — and 25% is all it takes to hold it.', `${btnBook()}<a class="btn btn-ghost" href="/reviews/">Read guest reviews</a>`, 'Available on stays May 1 – September 20, 2027, booked at least 181 days in advance. Payments are charged automatically to the card on file, and we\'ll email you before each one. Cancel up to 30 days before arrival for a full refund, deposit included.')}` });
 
+// Partner program: for tour operators and venues we invite by email. Not in the menu, not in Google.
+const JOIN = `mailto:${SITE.email}?subject=${encodeURIComponent('Stay Alaska partner program')}&body=${encodeURIComponent('Business name:\nContact name:\nEmail for statements:\nWebsite:\n')}`;
+pages.push({ path: '/partners/', noindex: true, bookingBar: false, title: 'Partner Program for Tour Operators | Stay Alaska', description: 'Put a free Stay Alaska booking widget on your website and earn 8% of room revenue on every stay your customers book.', cls: 'p4-page pt-page', top: { title: 'Partner Program', photo: P.knik2 }, body: `
+${hero('For Mat-Su tour operators and venues', 'Send your guests to stay. Earn 8%.', 'Your customers need somewhere to sleep the night before or after their trip. Put our free booking widget on your website, and you earn 8% of the room revenue on every stay that comes through you. We handle everything else.', `<a class="btn btn-primary" href="${JOIN}">Join the program</a><a class="btn btn-ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>`)}
+<section class="pt-demo"><div class="wrap pt-demo-grid">
+<div><p class="eyebrow">The widget</p><h2>This is what your visitors see.</h2>
+<p class="pt-lede">A small search box that fits on any page. Your customers pick their dates and guests, and our booking page opens with everything filled in. Try it: it works exactly as it will on your site.</p>
+${dash(['<b>Search box:</b> fits anywhere, opens our booking page in a new tab', '<b>Full booking engine:</b> the whole booking page, payment included, inside your site', '<b>Plain link:</b> for a button, a confirmation email or a social post'])}</div>
+<div class="pt-demo-box"><div id="ptWidget"></div><script src="${new URL(SITE.book).origin}/widget.js" data-demo="1" data-target="#ptWidget" data-title="Where to stay near Palmer" async></script></div>
+</div></section>
+<section class="p4-sched"><div class="wrap">
+<p class="eyebrow">How it works</p>
+<h2 class="h2">Ten minutes to set up. Nothing to run.</h2>
+<div class="p4-steps">
+${[['1', 'Paste one line', 'We email you a line of code. Your web person pastes it on any page: Lodging, Plan Your Trip or your booking confirmation.'], ['2', 'Guests book direct', 'They book and pay us. Questions, check-in and support are on us, never on you.'], ['3', 'You get the credit', 'Every booking through your widget or link is credited to you, even if the guest comes back and books within 90 days.'], ['4', 'Paid every month', 'On the 1st you get a PDF statement with views, bookings and commission owed, then payment.']].map(([n, w, t]) => `<div class="p4-step"><span class="p4-pct">${n}</span><span class="p4-when">${w}</span><p class="p4-note">${t}</p></div>`).join('\n')}
+</div>
+</div></section>
+<section class="p4-how"><div class="wrap">
+<p class="eyebrow">Why partners like it</p>
+<h2 class="h2">Good for your customers, good for you.</h2>
+<div class="p4-how-grid">
+<div class="p4-card"><h3>A better trip for your guests</h3><p>Early tours and long days go better when the bed is close. Our cabins are five minutes from Knik Glacier, 20 minutes from Hatcher Pass and 45 from Anchorage.</p></div>
+<div class="p4-card"><h3>Money for a link</h3><p>8% of room revenue on every completed stay. A four-night stay in the three-bedroom house can earn you around $150, for a recommendation you were going to make anyway.</p></div>
+<div class="p4-card"><h3>You can see it working</h3><p>Your monthly statement shows how many times the widget was seen, how many dates were searched, who clicked through and what they booked.</p></div>
+</div>
+</div></section>
+<section class="pt-stays"><div class="wrap">
+<p class="eyebrow">Where your guests stay</p>
+<h2 class="h2">Modern cabins with private hot tubs.</h2>
+<div class="pt-photos"><img src="${P.auroraDeck}" alt="The three-bedroom house deck under the northern lights" loading="lazy"><img src="${P.cabinLiving}" alt="Living room and kitchen" loading="lazy"><img src="${P.cabinDeck}" alt="Private deck with hot tub" loading="lazy"></div>
+<p class="pt-lede">A three-bedroom house for families and groups, and one-bedroom cabins for couples. Every stay has a private hot tub, a Traeger grill, a full kitchen, Starlink wifi and self check-in. <a href="/rooms/">See the cabins</a> · <a href="/reviews/">Read guest reviews</a></p>
+</div></section>
+<section class="p4-terms"><div class="wrap p4-terms-grid">
+<div><p class="eyebrow">The details</p><h2>Simple terms.</h2></div>
+${rows([['Commission', '8% of room revenue'], ['Calculated on', 'Room rate after discounts, before tax'], ['Earned', 'When the guest checks out'], ['Cancelled stays', 'No commission'], ['Credit window', '90 days'], ['Statements', 'PDF on the 1st of each month'], ['Paid', 'Monthly: check, ACH or Zelle'], ['Cost to join', 'Nothing']])}
+</div></section>
+<section class="p4-faq"><div class="wrap">
+<p class="eyebrow">Questions</p>
+<h2 class="h2">Before you sign up.</h2>
+<div class="p4-qs">
+${[['Will it slow down my website?', 'No. It is one small script that loads after the rest of your page, and it stores no cookies on your site.'],
+   ['Who answers guest questions?', 'We do, by phone, text and email, before and during the stay. You never have to field a lodging question again.'],
+   ['Can my customers get a discount?', 'Yes, if you like. We can attach a promo code to your widget so your customers see a lodging discount automatically.'],
+   ['What if a guest books later without the widget?', 'If they come back on the same phone or computer, or book with the same email, within 90 days, the booking is still credited to you.'],
+   ['Is there a contract?', 'No. Take the widget down whenever you want. Commission already earned is still paid.']]
+  .map(([q, a]) => `<div class="p4-q"><h3>${q}</h3><p>${a}</p></div>`).join('\n')}
+</div>
+</div></section>
+${cta('Ready to add it?', 'Email us your business name and the best address for statements. We\'ll send your code and a preview the same day.', `<a class="btn btn-primary" href="${JOIN}">Join the program</a><a class="btn btn-ghost" href="tel:${SITE.phoneHref}">Call ${SITE.phone}</a>`, `Questions? ${SITE.email} · ${SITE.phone}`)}` });
+
 const ATTR = [
   ['helicopter', 'Helicopter tours', 'Alaska Glacier Lodge', 'https://www.akglacierlodge.com/alltours', P.heli, [['5 min', 'From the cabins'], ['Half day', 'Typical trip'], ['Book ahead', 'Summer']],
     ['Helicopter tours out over the glaciers and mountain ranges, with landings on remote ice fields you can\'t reach by road or trail. They also run glacier hikes, wildlife viewing, and backcountry trips.', 'This is the splurge, and the one guests write home about. Book it early in your stay — if weather cancels the flight, you\'ll want a second chance at it before you leave.'], null, 'See their tours'],
@@ -660,7 +710,7 @@ for (const p of pages) {
 mkdirSync(join(OUT, 'reserve'), { recursive: true });
 writeFileSync(join(OUT, 'reserve', 'index.html'), `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${SITE.book}"><meta name="robots" content="noindex"><title>Reserve | Stay Alaska</title><p>Taking you to <a href="${SITE.book}">our booking page</a>…</p>`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p => `<url><loc>${SITE.url}${p.path}</loc></url>`).join('')}</urlset>\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter(p => !p.noindex).map(p => `<url><loc>${SITE.url}${p.path}</loc></url>`).join('')}</urlset>\n`);
 writeFileSync(join(OUT, '404.html'), page({ noindex: true, path: '/404', title: 'Page not found | Stay Alaska', description: 'This page has moved.', cls: 'gp-page', bookingBar: false, top: { title: 'Page not found', photo: P.bannerHome }, body: hero('404', 'That page moved.', 'Everything from the old site is still here — try the menu above.', `${btnBook()}<a class="btn btn-ghost" href="/">Home</a>`) }));
 const remote = Object.values(P).flat().filter(u => u.startsWith('http')).length;
 console.log(`Built ${pages.length} pages; ${localHits} photo uses served from img/, ${remote} still loading from the old site.`);
