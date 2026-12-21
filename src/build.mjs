@@ -172,6 +172,9 @@ ${body}
 <span>© ${new Date().getFullYear()} Stay Alaska. All rights reserved.</span>
 <span><a href="/contact-us/">Contact</a> · <a href="${SITE.book}">Reservations</a> · <a href="/partners/">Partner program</a> · <a href="/policies/">Policies</a></span>
 </div>
+<div class="sa-ftr-wrap sa-ftr-bottom">
+<span>${GUIDES.map(g => `<a href="${g.path}">${g.nav}</a>`).join(' · ')}</span>
+</div>
 </footer>
 <script>
 (function(){
@@ -696,6 +699,74 @@ ${hero('Policies', 'House rules, terms and privacy.', 'The short list of rules t
 <p>Reservation and payment records are kept as long as tax law requires. ID photos are checked automatically (by an AI service that confirms the photo shows an ID and reads the name and expiry date) and are deleted 180 days after check-out for stays booked and paid directly with us, so we can answer a card dispute, or 30 days after check-out for stays booked through Airbnb or Expedia. If a card payment is disputed or reported as fraud, the ID photo is kept until the matter is resolved. To see, correct or delete your information, email <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <p style="color:var(--muted)">Effective December 17, 2026.</p>
 </div></section>` });
+
+// ---------------------------------------------------------------- search guides
+// Pages written for what people search before they find us (Google Search Console, Dec 2026):
+// "where to stay in Palmer", "lodging in Palmer AK", hot-tub cabin searches, and the glacier valley.
+// Each has a short FAQ, also given to Google as FAQ data.
+const faqLD = (faq) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) })}</script>`;
+const faqBlock = (faq) => `<section class="gp-sec gp-alt"><div class="wrap gp-prose"><h2>Questions people ask</h2>${faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</div></section>`;
+const STAYS = [['Aurora View Stay', 'Three bedrooms, two baths, about 1,500 sq ft. King plus two full beds; sleeps up to 7. Mountain views.'], ['Willow, Birch & Spruce', 'One-bedroom cabins, about 750 sq ft. Queen plus two twin pull-outs; sleeps up to 4. Two sit back in the forest, one opens to the mountains.']];
+const staysBlock = `<section class="gp-sec"><div class="wrap"><p class="eyebrow">The stays</p><h2 class="h2">Detached cabins, each with its own hot tub.</h2><div class="gp-grid">${STAYS.map(([h, p]) => `<div class="gp-card"><h3>${h}</h3><p>${p}</p></div>`).join('')}<div class="gp-card"><h3>In every one</h3><p>A private outdoor jacuzzi, a Traeger grill, a full kitchen, Starlink wifi, heat and A/C, a washer and dryer, and self check-in.</p></div></div></div></section>`;
+const DRIVES = [['Anchorage airport (ANC)', '~45 min'], ['Downtown Palmer', '~15 min'], ['Knik Glacier / Alaska Glacier Lodge', '~5 min'], ['Pioneer Peak trailhead', '~8 min'], ['Reindeer Farm', '~15 min'], ['Hatcher Pass', '~1 hr']];
+
+const GUIDES = [
+  { path: '/palmer-alaska-lodging/', nav: 'Where to stay in Palmer',
+    title: 'Where to Stay in Palmer, Alaska — Private Cabins with Hot Tubs | Stay Alaska',
+    description: 'Where to stay in Palmer, Alaska: four detached cabins with private hot tubs, 15 minutes from downtown Palmer and 45 from Anchorage airport. Book direct.',
+    photo: P.auroraFront,
+    hero: ['Palmer, Alaska lodging', 'Where to stay in Palmer, Alaska.', 'Palmer has a handful of motels, some B&Bs and a lot of single listings scattered across the valley. If you want a place of your own with a hot tub on the deck, fifteen minutes from downtown and five from the glaciers, this is what we built.'],
+    sections: [
+      ['In town or out of it?', `<p>Staying <b>in downtown Palmer</b> puts you near restaurants and the fairgrounds. Staying <b>out toward the Knik River valley</b>, where we are, gets you quiet, dark skies and wildlife on the property — moose and calves are a regular sight — with town still only fifteen minutes away.</p><p>Wasilla has more chain hotels, and Anchorage has the most choice overall. Both put you farther from Hatcher Pass, Knik Glacier and the helicopter and jet-boat tours, which is why a lot of guests stop here instead.</p>`],
+      ['How far everything is', rows(DRIVES)],
+      ['When to come', `<p><b>Summer (May to mid-September)</b> is glacier tours, hiking, long light and the Alaska State Fair in Palmer at the end of August. Summer dates book far ahead, so reserve early.</p><p><b>Fall through spring</b> is aurora season: on a clear night, get in the hot tub and look north. The cabins are open all year and the hot tubs run all year.</p>`],
+    ],
+    faq: [
+      ['Is Palmer a good base for visiting Alaska?', 'Yes, for the Mat-Su Valley. From here, Knik Glacier is about 5 minutes away, the Reindeer Farm 15, Hatcher Pass about an hour and Anchorage airport about 45 minutes.'],
+      ['Do your cabins have hot tubs?', 'Every stay has its own private outdoor jacuzzi on its deck, not shared with other guests, and they run all year.'],
+      ['Are you open in winter?', 'Yes. We are open year-round, and fall through spring is aurora season.'],
+      ['Is it cheaper to book direct?', 'Yes. Our rates on Airbnb and Expedia are higher to cover their fees, so booking on our own site is the lowest price.'],
+      ['Do you allow pets?', 'No, pets are not allowed.'],
+    ] },
+  { path: '/cabins-with-hot-tubs-alaska/', nav: 'Hot tub cabins',
+    title: 'Private Hot Tub Cabins near Anchorage, Alaska | Stay Alaska',
+    description: 'Cabins with private outdoor hot tubs, 45 minutes from Anchorage near Palmer, Alaska. Year-round, aurora season from the tub, self check-in. Book direct.',
+    photo: P.auroraDeck,
+    hero: ['Cabins with private hot tubs', 'A hot tub of your own, 45 minutes from Anchorage.', 'Every cabin at Stay Alaska has its own outdoor jacuzzi on its own deck. Nobody else uses it, nobody books a time slot, and it runs all year — summer evenings, January nights, and everything in between.'],
+    sections: [
+      ['Not a shared spa', `<p>Hotels that advertise a hot tub usually mean one tub for the whole building. Here, each detached cabin has its own on its own deck, with a Traeger grill beside it. Guests write about soaking after a long drive, and one couple had a bear wander by while they were in the water.</p>`],
+      ['Aurora from the water', `<p>From fall through spring, the best seat for the northern lights is the hot tub. We are out of town, away from Palmer's lights. On a clear night with activity in the forecast, turn off the porch light, get in and look north.</p>`],
+      ['How far it is', rows(DRIVES.slice(0, 3))],
+    ],
+    faq: [
+      ['Is the hot tub private?', 'Yes. Every cabin and the three-bedroom house has its own outdoor jacuzzi on its deck. It is not shared with other guests.'],
+      ['Can I use the hot tub in winter?', 'Yes. The hot tubs run year-round, including in winter.'],
+      ['How far is it from Anchorage?', 'About 45 minutes from Anchorage airport (ANC), and about 15 minutes from downtown Palmer.'],
+      ['Can I see the northern lights from the hot tub?', 'On clear nights with aurora activity, yes. Aurora season runs from fall through spring, and the property is away from town lights.'],
+    ] },
+  { path: '/knik-glacier-lodging/', nav: 'Knik Glacier lodging',
+    title: 'Lodging near Knik Glacier & Alaska Glacier Lodge | Stay Alaska',
+    description: 'Cabins with private hot tubs five minutes from Knik Glacier, Alaska Helicopter Tours and Knik Glacier Tours, near Palmer, Alaska. Book direct.',
+    photo: P.knik,
+    hero: ['Knik Glacier lodging', 'Five minutes from the glacier tours.', 'Alaska Helicopter Tours and Knik Glacier Tours both run out of the Knik River valley, about five minutes from our cabins. Stay here and you wake up next to your tour instead of driving out from Anchorage at dawn.'],
+    sections: [
+      ['Why stay close', `<p>Glacier flights and jet-boat trips depend on weather. Staying five minutes away means an early check-in for your tour is easy, and if weather pushes it back a day, you are still right here for the next try. Guests write that being five minutes from their helicopter tour was the reason they picked us.</p>`],
+      ['The tours next door', `<p><b>Alaska Helicopter Tours</b> flies from its basecamp by Alaska Glacier Lodge: flightseeing, glacier landings and backcountry trips. <b>Knik Glacier Tours</b> runs jet-boat and glacier trips up the river. You can also go up the valley on your own: there is public access to the river corridor nearby for walking and biking. Ask us for directions.</p>`],
+      ['How far everything is', rows(DRIVES)],
+    ],
+    faq: [
+      ['How far are you from Knik Glacier tours?', 'About 5 minutes to Alaska Glacier Lodge and Knik Glacier Tours.'],
+      ['Where is the closest lodging to Alaska Helicopter Tours?', 'Our cabins are about 5 minutes from the Alaska Helicopter Tours basecamp near Alaska Glacier Lodge.'],
+      ['How far is Knik Glacier from Anchorage?', 'Our cabins are about 45 minutes from Anchorage airport, and the glacier tours are about 5 minutes beyond us.'],
+      ['Do the cabins have hot tubs?', 'Yes. Every stay has its own private outdoor jacuzzi, which is welcome after a day on the ice.'],
+    ] },
+];
+for (const g of GUIDES) pages.push({ path: g.path, title: g.title, description: g.description, cls: 'gp-page', top: { title: 'Stay Alaska', photo: g.photo }, extraHead: faqLD(g.faq), body: `
+${hero(...g.hero, `${btnBook()}<a class="btn btn-ghost" href="/rooms/">See the cabins</a>`)}
+${g.sections.map(([h, html], i) => `<section class="gp-sec${i % 2 ? ' gp-alt' : ''}"><div class="wrap gp-two"><div><h2>${h}</h2></div><div class="gp-prose">${html}</div></div></section>`).join('\n')}
+${staysBlock}
+${faqBlock(g.faq)}
+${cta('Book direct for the best rate.', 'Live availability on our own booking site, with no service fee. Questions first? Call or text ' + SITE.phone + '.', `${btnBook()}<a class="btn btn-ghost" href="/local-attractions/">Things to do nearby</a>`)}` });
 
 // ---------------------------------------------------------------- write
 mkdirSync(join(OUT, 'assets'), { recursive: true });

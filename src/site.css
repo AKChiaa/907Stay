@@ -406,6 +406,7 @@ a{font-family:"DM Serif Text",Georgia,serif}
 .gp-page .gp-prose{max-width:76ch;font-size:16.5px;color:#DCE5EE}
 .gp-page .gp-prose h2{font-size:clamp(24px,3vw,32px);margin:0 0 16px;scroll-margin-top:100px}
 .gp-page .gp-prose h2:not(:first-child){margin-top:46px;padding-top:40px;border-top:1px solid rgba(199,154,78,0.25)}
+.gp-page .gp-prose h3{font-family:'Lato',sans-serif;font-size:17px;font-weight:700;color:var(--cream);margin:26px 0 8px}
 .gp-page .gp-prose b{color:var(--cream);font-weight:700}
 .gp-page .gp-prose .dash{margin:0 0 20px}.gp-page .gp-prose .dash li{margin-bottom:10px}
 @media (max-width:960px){.gp-page .gp-grid{grid-template-columns:1fr;gap:20px}.gp-page .gp-two{grid-template-columns:1fr;gap:30px}}
