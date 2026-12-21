@@ -158,6 +158,8 @@ ${body}
 <div>
 <h3>Follow</h3>
 <div class="sa-ftr-social">${ext(SITE.facebook, 'Facebook')}${ext(SITE.instagram, 'Instagram')}</div>
+<h3 class="sa-ftr-h3b">Plan your stay</h3>
+<ul>${GUIDES.map(g => `<li><a href="${g.path}">${g.nav}</a></li>`).join('')}</ul>
 </div>
 <div>
 <h3>Get in touch</h3>
@@ -171,9 +173,6 @@ ${body}
 <div class="sa-ftr-wrap sa-ftr-bottom">
 <span>© ${new Date().getFullYear()} Stay Alaska. All rights reserved.</span>
 <span><a href="/contact-us/">Contact</a> · <a href="${SITE.book}">Reservations</a> · <a href="/partners/">Partner program</a> · <a href="/policies/">Policies</a></span>
-</div>
-<div class="sa-ftr-wrap sa-ftr-bottom">
-<span>${GUIDES.map(g => `<a href="${g.path}">${g.nav}</a>`).join(' · ')}</span>
 </div>
 </footer>
 <script>
