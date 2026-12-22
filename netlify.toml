@@ -7,6 +7,15 @@
   from = "/reserve"
   to = "/reserve/"
   status = 301
+# The old two-day staycation ad page is gone; send any old links to the home page.
+[[redirects]]
+  from = "/alaskan-staycation-special/*"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/alaskan-staycation-special"
+  to = "/"
+  status = 301
 # Old WordPress image addresses (linked from elsewhere) go to the copies in /img.
 # (They used to point back at 907stay.com, which would loop once the domain moves here.)
 [[redirects]]
