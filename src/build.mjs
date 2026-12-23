@@ -185,8 +185,7 @@ ${body}
     if(h.indexOf('/book/')>-1)gtag('event','book_click',{link_text:(l.textContent||'').trim().slice(0,40),page:location.pathname});
     else if(h.indexOf('tel:')===0)gtag('event','phone_click',{page:location.pathname});
     else if(h.indexOf('sms:')===0)gtag('event','text_click',{page:location.pathname});
-    else if(h.indexOf('mailto:')===0)gtag('event','email_click',{page:location.pathname});
-    else if(/^https?:/i.test(h)){try{var u=new URL(h,location.href);if(u.hostname!==location.hostname&&!/907stay/.test(u.hostname))gtag('event','outbound_click',{link_domain:u.hostname.replace(/^www\./,''),link_url:(u.origin+u.pathname).slice(0,100),link_text:(l.textContent||'').trim().slice(0,40),page:location.pathname});}catch(x){}}});
+    else if(h.indexOf('mailto:')===0)gtag('event','email_click',{page:location.pathname});});
   var f=document.querySelector('.sa-bookbar');if(f)f.addEventListener('submit',function(){if(window.gtag)gtag('event','book_click',{link_text:'booking bar',page:location.pathname});});
   var a=document.getElementById('bci'),b=document.getElementById('bco');
   if(a&&b){var iso=function(d){return d.toISOString().slice(0,10)};a.min=iso(new Date());
