@@ -210,6 +210,13 @@ a{font-family:"DM Serif Text",Georgia,serif}
 .rm-page .rm-spec-label{font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);display:block;margin-top:5px}
 .rm-page .rm-feats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;margin:28px 0 30px}
 .rm-page .rm-feats li{font-size:16px}
+.rm-page .rm-video{margin:44px 0 0}
+.rm-page .rm-video-frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.rm-page .rm-video video{display:block;width:100%;height:100%;object-fit:cover}
+.rm-page .rm-video-btn{position:absolute;right:14px;bottom:14px;min-width:72px;min-height:44px;padding:8px 16px;border:1px solid rgba(255,255,255,.45);background:rgba(8,20,36,.78);color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.rm-page .rm-video-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.rm-page .rm-video figcaption{margin:12px 0 0;font-size:15.5px;color:#DCE5EE}
+.rm-page .rm-video + script + .rm-gallery{margin-top:28px}
 .rm-page .rm-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0}
 .rm-page .rm-shot{margin:0;padding:0;border:0;background:var(--navy-2);border-radius:2px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;display:block;width:100%}
 .rm-page .rm-shot:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}

@@ -367,6 +367,16 @@ ${[[P.knik, 'Knik Glacier', 'https://www.knikglacier.com/', 'Guided tours or sel
 <div class="hm-cta">${cta('Book direct and skip the service fee.', 'Our peak weeks sold out through July and August last summer. Reserve straight with us — same cabins, no platform markup.', `${btnBook()}<a class="btn btn-ghost" href="/fourpay/">Pay in Four</a>`)}</div>` });
 
 const gallery = (shots, set = '') => `<div class="rm-gallery"${set ? ` data-set="${set}"` : ''}>${shots.map(([src, alt]) => `<button class="rm-shot" type="button" data-full="${src}" aria-label="Enlarge: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button>`).join('')}</div>`;
+// Silent looping clip. It loads only when scrolled near, pauses off screen, and stays a still photo
+// (press play to start) for visitors who have motion turned off or are saving data.
+const loopVideo = (path, label, title, note) => `<figure class="rm-video"><div class="rm-video-frame"><video muted loop playsinline preload="none" poster="/img/${path}.webp" width="1280" height="720" aria-label="${esc(label)}" data-src="/img/${path}.mp4"></video><button class="rm-video-btn" type="button" aria-label="Play video">Play</button></div><figcaption><b>${title}</b> ${note}</figcaption></figure>
+<script>(function(){var f=document.currentScript.previousElementSibling,v=f.querySelector('video'),b=f.querySelector('button'),c=navigator.connection;
+var off=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(c&&c.saveData);
+function play(){if(!v.src)v.src=v.dataset.src;v.muted=true;var p=v.play();if(p)p.catch(function(){})}
+function label(){var t=v.paused?'Play':'Pause';b.textContent=t;b.setAttribute('aria-label',t+' video')}
+v.addEventListener('play',label);v.addEventListener('pause',label);
+b.addEventListener('click',function(){if(v.paused){off=false;play()}else{off=true;v.pause()}});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[e.length-1].isIntersecting)v.pause();else if(!off)play()},{rootMargin:'100px'}).observe(v)})()</script>`;
 const specs = (s) => `<div class="rm-specs">${s.map(([n, l]) => `<div class="rm-spec"><span class="rm-spec-num">${n}</span><span class="rm-spec-label">${l}</span></div>`).join('')}</div>`;
 pages.push({ path: '/rooms/', aurora: true, title: 'Alaska Cabin Rentals near Palmer — 1 & 3 Bedroom | Stay Alaska', description: 'A three-bedroom house and three one-bedroom cabins near Palmer, Alaska, each with a private jacuzzi and Traeger grill.', cls: 'rm-page', top: { title: 'Stays', photo: P.bannerRooms }, body: `
 ${hero('The Cabins', 'Four cabins. One quiet property.', 'A three-bedroom house and three one-bedroom cabins, spaced out on a wooded property in the Mat-Su Valley — 45 minutes from the Anchorage airport, 15 from downtown Palmer. You get the whole building to yourself. No shared walls, no lobby, no front desk.')}
@@ -394,6 +404,7 @@ ${gallery([[P.auroraFront, 'Aurora View Stay from the front'], [P.auroraDeck, 'T
 ${specs([['1', 'Bedroom'], ['1', 'Full bath'], ['4', 'Sleeps'], ['750', 'Square feet']])}
 ${dash(['One queen bedroom, plus two twin rollaways in the living area', 'Full bathroom with a walk-in shower', 'Private deck of its own', 'Jacuzzi just outside the door', 'Set back in the woods for privacy', 'Good for couples, and for families of four'], 'rm-feats')}
 <div class="rm-book-row"><a class="btn btn-primary" href="${SITE.book}">Check dates &amp; rates</a><p class="rm-book-note">Three cabins available — booking direct, no platform service fee.</p></div>
+${loopVideo('2026/12/cabin-living-room-loop', 'Moving through a one-bedroom cabin living room, past the dining table toward the yellow loveseat and large window', 'Step inside.', 'The living room in a one-bedroom cabin. Video made from a photo of the cabin.')}
 ${gallery([[P.cabinLiving, 'Living room and kitchen'], [P.cabinBed, 'Queen bedroom'], [P.cabinDeck, 'Private deck and hot tub'], [P.cabinLiving2, 'Living area'], [P.cabinShower, 'Walk-in shower'], [P.cabin1, 'Cabin interior'], [P.cabin2, 'Cabin interior'], [P.cabinBath, 'Bathroom'], [P.cabinFb, 'The cabins in the trees']], '1B1')}
 </div></section>
 
