@@ -578,3 +578,8 @@ a{font-family:"DM Serif Text",Georgia,serif}
 .nl-full{padding:64px 0}
 @media (max-width:900px){.nl-wrap{grid-template-columns:1fr;gap:28px}.nl{padding:44px 0}}
 .nl-wrap>*{min-width:0}
+/* text-only attraction (no photo): centered as a feature block */
+.la-page .la-row.la-row-text{text-align:center;margin-left:auto;margin-right:auto}
+.la-page .la-row-text .la-meta div{padding:14px 18px}
+.la-page .la-row-text .dash{display:inline-block;text-align:left}
+@media (max-width:600px){.la-page .la-row-text .la-meta div{padding:14px 6px;min-width:0}}
