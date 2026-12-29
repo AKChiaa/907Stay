@@ -535,3 +535,46 @@ a{font-family:"DM Serif Text",Georgia,serif}
 #sa-aurora .aw{grid-template-columns:1fr;gap:24px}
 }
 @media (prefers-reduced-motion:reduce){#sa-2day *{transition:none !important}}
+.la-page .la-row.la-row-text{grid-template-columns:1fr;max-width:820px}
+
+/* ================= northern lights forecast box (assets/aurora.js) ================= */
+.nl{display:block;background:linear-gradient(160deg,#0b1f2e 0%,#10243A 55%,#123a3a 100%);color:var(--cream);font-family:'Lato',-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.6;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);padding:56px 0}
+.nl[hidden]{display:none}
+.nl *{box-sizing:border-box}
+.nl .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.nl-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.nl-eyebrow{font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.nl-when{color:var(--muted);margin:0 0 6px;font-size:15px}
+.nl-verdict{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 12px;color:#fff}
+.nl-verdict:before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--muted);margin-right:.35em;vertical-align:.12em}
+.nl-go .nl-verdict:before{background:#4ade80;box-shadow:0 0 14px #4ade80}
+.nl-maybe .nl-verdict:before,.nl-cloud .nl-verdict:before{background:#E0BE84}
+.nl-detail{margin:0 0 14px;color:#DCE5EE;max-width:52ch}
+.nl-nights{list-style:none;margin:0 0 14px;padding:0}
+.nl-nights li{padding:6px 0;border-top:1px solid rgba(199,154,78,.25);color:#DCE5EE}
+.nl-nights li b{color:var(--cream);margin-right:6px}
+.nl-live{margin:0 0 14px;color:#DCE5EE}
+.nl-live:empty,.nl-nights:empty{display:none}
+.nl-more,.nl a{color:var(--gold-soft)}
+.nl-more{font-family:'DM Serif Text',Georgia,serif;text-decoration:none;border-bottom:1px solid rgba(224,190,132,.5)}
+.nl-form{background:rgba(255,255,255,.06);border:1px solid rgba(199,154,78,.35);border-radius:8px;padding:22px}
+.nl-form-h{display:block;font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.3;margin-bottom:14px;color:#fff}
+.nl-row{display:flex;gap:8px;flex-wrap:wrap}
+.nl-row input{flex:1 1 180px;min-width:0;padding:12px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:#fff;color:#10243A;font-size:16px}
+.nl-row button{padding:12px 18px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}
+.nl-row button:disabled{opacity:.6;cursor:default}
+.nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nl-msg{margin:10px 0 0;min-height:1em;color:#fff}
+.nl-msg:empty{display:none}
+.nl-fine{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.nl-hours{overflow-x:auto;margin:6px 0 10px}
+.nl-hours table{border-collapse:collapse;font-size:14px;min-width:520px}
+.nl-hours th,.nl-hours td{padding:6px 9px;text-align:center;border-bottom:1px solid rgba(199,154,78,.2);white-space:nowrap}
+.nl-hours tbody th{text-align:left;color:var(--muted);font-weight:400}
+.nl-hours thead th{color:var(--muted);font-weight:400}
+.nl-hours td.ok{color:#4ade80;font-weight:700}
+.nl-hours td.meh{color:#E0BE84}
+.nl-src{font-size:13px;color:var(--muted);margin:0}
+.nl-full{padding:64px 0}
+@media (max-width:900px){.nl-wrap{grid-template-columns:1fr;gap:28px}.nl{padding:44px 0}}
+.nl-wrap>*{min-width:0}

@@ -12,6 +12,8 @@ const OUT = join(ROOT, 'dist');
 // The style file's name changes whenever its content does, so browsers never keep an old copy.
 const CSS = readFileSync(join(ROOT, 'src', 'site.css'), 'utf8');
 const CSS_NAME = `site.${createHash('sha256').update(CSS).digest('hex').slice(0, 10)}.css`;
+const AURORA_JS = readFileSync(join(ROOT, 'src', 'aurora.js'), 'utf8');
+const AURORA_JS_NAME = `aurora.${createHash('sha256').update(AURORA_JS).digest('hex').slice(0, 10)}.js`;
 
 // ---- Settings you may change -------------------------------------------------
 const SITE = {
@@ -96,6 +98,28 @@ const bookbar = `<div class="sa-bookwrap"><form class="sa-bookbar" action="${SIT
   <input type="hidden" name="src" value="907stay.com">
 </form></div>`;
 
+// Northern lights box: filled by assets/aurora.js from the PMS forecast. The small one stays hidden
+// in summer (and if the forecast can't load); the full one is the forecast page's centerpiece.
+const AURORA_PAGE = '/palmer-northern-lights-forecast/';
+const nlForm = `<form class="nl-form">
+<label class="nl-form-h">Get an email when the northern lights look likely over Palmer</label>
+<div class="nl-row"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address"><button type="submit">Email me</button></div>
+<input type="text" name="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="nl-msg" role="status"></p>
+<p class="nl-fine">Only on evenings with a strong forecast and a clear enough sky. Unsubscribe anytime.</p>
+</form>`;
+const auroraBox = (full = false) => `<section class="nl${full ? ' nl-full' : ''}" data-nl="${full ? 'full' : 'box'}" aria-label="Northern lights forecast"${full ? '' : ' hidden'}><div class="wrap nl-wrap">
+<div class="nl-now">
+<p class="nl-eyebrow">Northern lights forecast · Palmer, Alaska</p>
+<p class="nl-when" data-f="when"></p>
+<p class="nl-verdict" data-f="verdict">${full ? 'Checking tonight’s forecast…' : ''}</p>
+<p class="nl-detail" data-f="detail"></p>
+<ul class="nl-nights" data-f="nights"></ul>
+<p class="nl-live" data-f="live"></p>
+${full ? '<div class="nl-hours" data-f="hours"></div><p class="nl-src"><span data-f="updated"></span> Aurora strength (Kp) from the NOAA Space Weather Prediction Center; cloud cover from Open-Meteo, for the Knik River valley east of Palmer.</p>' : `<a class="nl-more" href="${AURORA_PAGE}">Full forecast and viewing tips →</a>`}
+</div>
+${nlForm}
+</div></section>`;
 const abs = (u) => /^https?:/.test(u) ? u : SITE.url + u;
 // Structured data for Google: the business, where it is, what it offers, and its social profiles
 const LD = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id': SITE.url + '/#business', name: 'Stay Alaska', url: SITE.url + '/',
@@ -107,7 +131,8 @@ const LD = { '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id'
   checkinTime: '16:00', checkoutTime: '11:00', numberOfRooms: 4, petsAllowed: false,
   amenityFeature: ['Private hot tub', 'Free Wi-Fi (Starlink)', 'Kitchen', 'Grill', 'Air conditioning', 'Self check-in', 'Free parking'].map(name => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
   sameAs: [SITE.facebook, SITE.instagram] };
-function page({ path, title, description, top, cls, body, bookingBar = true, extraHead = '', plain = false, noindex = false }) {
+function page({ path, title, description, top, cls, body, bookingBar = true, extraHead = '', plain = false, noindex = false, aurora = false }) {
+  if (aurora) { const i = body.includes('<div class="hm-cta">') ? body.lastIndexOf('<div class="hm-cta">') : body.lastIndexOf('<section class="pg-cta">'); body = i > -1 ? body.slice(0, i) + auroraBox() + '\n' + body.slice(i) : body + auroraBox(); }
   const nav = NAV.map(([href, label]) => `<a href="${href}"${href === path ? ' class="is-current" aria-current="page"' : ''}>${label}</a>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="en"><head>
@@ -159,7 +184,7 @@ ${body}
 <h3>Follow</h3>
 <div class="sa-ftr-social">${ext(SITE.facebook, 'Facebook')}${ext(SITE.instagram, 'Instagram')}</div>
 <h3 class="sa-ftr-h3b">Plan your stay</h3>
-<ul>${GUIDES.map(g => `<li><a href="${g.path}">${g.nav}</a></li>`).join('')}</ul>
+<ul>${GUIDES.map(g => `<li><a href="${g.path}">${g.nav}</a></li>`).join('')}<li><a href="${AURORA_PAGE}">Northern lights forecast</a></li></ul>
 </div>
 <div>
 <h3>Get in touch</h3>
@@ -175,6 +200,7 @@ ${body}
 <span><a href="/contact-us/">Contact</a> · <a href="${SITE.book}">Reservations</a> · <a href="/partners/">Partner program</a> · <a href="/policies/">Policies</a></span>
 </div>
 </footer>
+${body.includes('data-nl=') ? `<script src="/assets/${AURORA_JS_NAME}" data-api="${SITE.pms}" defer></script>` : ''}
 <script>
 (function(){
   var hdr=document.getElementById('saHdr'),btn=document.getElementById('saBurger');
@@ -228,7 +254,7 @@ const REVIEWS = [
 // ---------------------------------------------------------------- pages
 const pages = [];
 
-pages.push({ path: '/', title: 'Cabins with Private Hot Tubs near Palmer, Alaska | Stay Alaska', description: 'Four modern cabins with private hot tubs, an hour outside Anchorage near Palmer, Alaska. Book direct and skip the service fee.', cls: 'hm-page', top: { title: 'Stay Alaska', photo: P.bannerHome }, body: `
+pages.push({ path: '/', aurora: true, title: 'Cabins with Private Hot Tubs near Palmer, Alaska | Stay Alaska', description: 'Four modern cabins with private hot tubs, an hour outside Anchorage near Palmer, Alaska. Book direct and skip the service fee.', cls: 'hm-page', top: { title: 'Stay Alaska', photo: P.bannerHome }, body: `
 <section class="hm-hero">
 <img class="hm-hero-img" src="${P.heroHome}" alt="Aurora View Stay near Palmer, Alaska" fetchpriority="high">
 <div class="hm-hero-scrim"></div>
@@ -342,7 +368,7 @@ ${[[P.knik, 'Knik Glacier', 'https://www.knikglacier.com/', 'Guided tours or sel
 
 const gallery = (shots, set = '') => `<div class="rm-gallery"${set ? ` data-set="${set}"` : ''}>${shots.map(([src, alt]) => `<button class="rm-shot" type="button" data-full="${src}" aria-label="Enlarge: ${esc(alt)}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button>`).join('')}</div>`;
 const specs = (s) => `<div class="rm-specs">${s.map(([n, l]) => `<div class="rm-spec"><span class="rm-spec-num">${n}</span><span class="rm-spec-label">${l}</span></div>`).join('')}</div>`;
-pages.push({ path: '/rooms/', title: 'Alaska Cabin Rentals near Palmer — 1 & 3 Bedroom | Stay Alaska', description: 'A three-bedroom house and three one-bedroom cabins near Palmer, Alaska, each with a private jacuzzi and Traeger grill.', cls: 'rm-page', top: { title: 'Stays', photo: P.bannerRooms }, body: `
+pages.push({ path: '/rooms/', aurora: true, title: 'Alaska Cabin Rentals near Palmer — 1 & 3 Bedroom | Stay Alaska', description: 'A three-bedroom house and three one-bedroom cabins near Palmer, Alaska, each with a private jacuzzi and Traeger grill.', cls: 'rm-page', top: { title: 'Stays', photo: P.bannerRooms }, body: `
 ${hero('The Cabins', 'Four cabins. One quiet property.', 'A three-bedroom house and three one-bedroom cabins, spaced out on a wooded property in the Mat-Su Valley — 45 minutes from the Anchorage airport, 15 from downtown Palmer. You get the whole building to yourself. No shared walls, no lobby, no front desk.')}
 <section class="rm-shared"><div class="wrap">
 <p class="eyebrow">In every cabin</p>
@@ -497,17 +523,20 @@ const ATTR = [
     ['The peak that towers over the Matanuska Valley, eight minutes up the road. It\'s a serious climb — steep, sustained, and not a casual afternoon — but the payoff is a full view across the valley, the glaciers, and the ranges beyond.', 'Start early, carry more water than you think you need, and tell us your plan before you go. We keep a Garmin inReach you\'re welcome to borrow.'], null, 'Trail details'],
   ['reindeer', 'Reindeer Farm', 'Reindeer Farm', 'https://reindeerfarm.com/', P.reindeer, [['15 min', 'From the cabins'], ['1–2 hrs', 'Typical visit'], ['All ages', 'Good for']],
     ['The one families come back talking about. You hand-feed the reindeer with the mountains right behind them.', 'There\'s more than reindeer — moose, bison, elk, alpacas, and yaks are all on the property. If you\'ve got kids and one free morning, spend it here.'], null, 'Hours and tickets'],
+  ['hatcher', 'Hatcher Pass', 'Independence Mine & Hatcher Pass', 'https://dnr.alaska.gov/parks/aspunits/matsu/hatcherpassema.htm', null, [['~1 hr', 'From the cabins'], ['Half day', 'Typical trip'], ['Year-round', 'Hikes in summer, snow in winter']],
+    ['Hatcher Pass climbs out of the valley into the Talkeetna Mountains. Near the top sits Independence Mine, a gold mine that ran from the late 1930s to about 1950 and is now a state historical park. The bunkhouses, the manager\'s house and the mill buildings still stand above treeline, and in summer trails run out across the tundra to lakes and ridges.', 'In winter the paved road from Palmer stays open to the lower lot at Independence Mine (only the last mile closes), and it\'s where locals go to sled, ski and snowshoe. The gravel road over the summit, past the mine, opens only in summer, roughly July to mid-September.'],
+    ['A state parks parking fee applies at the mine and the trailheads', 'In summer the gate to the mine closes in the evening, so don\'t get locked in', 'Avalanches can close the road in winter: check road conditions before you go', 'Brown bears live up there. Make noise on the trails'], 'Park and road info'],
   ['tailrace', 'Eklutna Tailrace', 'Eklutna Tailrace', 'https://www.alltrails.com/trail/us/alaska/eklutna-tailrace-trail', P.eklutna, [['~25 min', 'From the cabins'], ['Easy', 'Difficulty'], ['1 hr', 'Typical visit']],
     ['Water discharged from the nearby power facility creates a distinct channel that locals visit year-round. The walking here is flat and easy — more of a stroll than a hike.', 'Worth pairing with something else in the same direction rather than driving out for it alone. In July it turns into a fishing spot.'], null, 'Trail details'],
   ['fishing', 'Fishing', 'Fishing in the valley', 'https://www.alaska.org/guide/mat-su-valley-fishing-spots', P.eklutna, [['July', 'King salmon'], ['Both', 'Guided or on your own'], ['Required', 'State licence']],
     ['The Mat-Su Valley fishes well in season, though it\'s a drive rather than a walk — there\'s no fishing on the property itself.'], ['King salmon usually picks up in July at Eklutna Tailrace', 'Nearby rivers and streams hold salmon and other freshwater species', 'Guided trips and self-guided access are both available'], 'Where to fish'],
 ];
-pages.push({ path: '/local-attractions/', title: 'Things to Do near Palmer, Alaska — Glaciers & Hikes | Stay Alaska', description: 'Glaciers, helicopter tours, Pioneer Peak, the Reindeer Farm and salmon fishing — all within half an hour of our cabins near Palmer.', cls: 'la-page', top: { title: 'Local Attractions', slides: P.slides }, body: `
-${hero('Around the property', 'What\'s worth doing while you\'re here.', 'Two glacier outfits are five minutes from the cabins, and everything else on this list is inside half an hour. This is the list we give guests when they ask — glaciers, a hard climb, a reindeer farm the kids never forget, and a salmon run in July.')}
+pages.push({ path: '/local-attractions/', aurora: true, title: 'Things to Do near Palmer, Alaska — Glaciers & Hikes | Stay Alaska', description: 'Glaciers, helicopter tours, Pioneer Peak, the Reindeer Farm, Hatcher Pass and Independence Mine, all close to our cabins near Palmer.', cls: 'la-page', top: { title: 'Local Attractions', slides: P.slides }, body: `
+${hero('Around the property', 'What\'s worth doing while you\'re here.', 'Two glacier outfits are five minutes from the cabins, and most of this list is inside half an hour. Hatcher Pass is the one longer drive, and worth it. This is the list we give guests when they ask — glaciers, a hard climb, an old gold mine up in the mountains, a reindeer farm the kids never forget, and a salmon run in July.')}
 <nav class="la-index" aria-label="On this page"><div class="wrap la-index-list">${ATTR.map(a => `<a class="la-chip" href="#${a[0]}">${a[1]}</a>`).join('')}</div></nav>
 <div class="la-items">
-${ATTR.map(([id, , name, url, ph, meta, paras, list, link]) => `<article class="la-item" id="${id}"><div class="wrap la-row">
-<a class="la-media" href="${url}" target="_blank" rel="noopener"><img src="${ph}" alt="${esc(name)}" loading="lazy"></a>
+${ATTR.map(([id, , name, url, ph, meta, paras, list, link]) => `<article class="la-item" id="${id}"><div class="wrap la-row${ph ? '' : ' la-row-text'}">
+${ph ? `<a class="la-media" href="${url}" target="_blank" rel="noopener"><img src="${ph}" alt="${esc(name)}" loading="lazy"></a>` : ''}
 <div>
 <h2>${ext(url, name)}</h2>
 <div class="la-meta">${meta.map(([v, k]) => `<div><span class="la-meta-val">${v}</span><span class="la-meta-key">${k}</span></div>`).join('')}</div>
@@ -549,7 +578,7 @@ ${rows([['Response time', 'Usually within a few hours'], ['Time zone', 'Alaska T
 ${cta('Or just check the calendar.', 'Availability and rates are live on our booking site — no need to ask us first.', `${btnBook()}<a class="btn btn-ghost" href="/rooms/">See the cabins</a>`)}` });
 
 pages.push({ path: '/guests/', title: 'For Our Guests — Stay Alaska Guest App', description: 'Already booked? Open the Stay Alaska guest app for your door code, check-in details, cabin guide and local tips.', cls: 'gp-page', bookingBar: false, top: { title: 'Guests', photo: P.cabinDeck }, body: `
-${hero('Already booked?', 'Everything for your stay, on your phone.', 'The guest app has your check-in times, your door code and an unlock button, the cabin guide — hot tub, heat, Wi-Fi — things to do nearby, and a way to message us. It opens a week before you arrive.', `<a class="btn btn-primary" href="${SITE.guestApp}">Open the guest app</a><a class="btn btn-ghost" href="/policies/#house-rules">House rules</a>`)}
+${hero('Already booked?', 'Everything for your stay, on your phone.', 'The guest app has your check-in times, your door code and an unlock button, the cabin guide — hot tub, heat, Wi-Fi — things to do nearby, and a way to message us. Anyone can open it anytime for the cabin guide and local tips. Your own stay shows up when you sign in, from a week before you arrive, and your door code appears three days before check-in.', `<a class="btn btn-primary" href="${SITE.guestApp}">Open the guest app</a><a class="btn btn-ghost" href="/policies/#house-rules">House rules</a>`)}
 <section class="gp-sec"><div class="wrap gp-two">
 <div><p class="eyebrow">Signing in</p><h2>Two things from your confirmation.</h2></div>
 <div class="gp-prose"><p>Open the app and enter the <b>last name</b> on the booking and your <b>reservation number</b>. Or tap the link in the texts and emails we send — it signs you in by itself.</p><p>Booked more than one cabin? Any of your reservation numbers works, and the app shows every cabin in your booking, each with its own door code.</p></div>
@@ -604,48 +633,7 @@ ${slot('Dinner', 'Fire up the Traeger', 'Every cabin has its own grill on the de
 ${slot('After dark', 'Hot tub, and nothing else', 'Private, outdoors, yours alone. In midsummer "after dark" is a figure of speech — the light holds past midnight, which is its own reason to stay in the water a while longer.')}
 </div></section>
 
-<section id="sa-aurora" aria-label="Aurora forecast">
-<div class="aw">
-<div class="kp"><div class="label" id="sa-kp-label">Tonight</div><div class="val" id="sa-kp-val">—</div><div class="verdict" id="sa-kp-verdict">Checking the forecast</div></div>
-<div>
-<h2 id="sa-a-head">Aurora over the Knik valley</h2>
-<p id="sa-a-copy">Aurora season runs late August through April. On a clear night, turn off the porch lights, get in the hot tub, and look north. We're forty-five minutes from Anchorage, with dark skies and a hot tub to watch from.</p>
-<ul class="nights" id="sa-a-nights"></ul>
-<div class="actions"><a class="btn" href="${SITE.book}?src=staycation-aurora">Check availability</a></div>
-<p class="src">Three-day forecast from the NOAA Space Weather Prediction Center. Kp measures geomagnetic activity, not cloud cover — check the sky forecast too.</p>
-</div>
-</div>
-</section>
-<script>
-(function(){
-  // Hidden from April 20 to August 10, when Alaska skies don't get dark enough.
-  var el=document.getElementById('sa-aurora'), n=new Date(), m=n.getMonth()+1, d=n.getDate();
-  if((m>4||(m===4&&d>=20))&&(m<8||(m===8&&d<=10))){el.classList.add('off');return;}
-  var TZ='America/Anchorage';
-  function ak(dt){var o={};new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(dt).forEach(function(p){o[p.type]=p.value});return{date:o.year+'-'+o.month+'-'+o.day,hour:parseInt(o.hour,10)%24};}
-  function shift(s,k){var p=s.split('-'),t=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));t.setUTCDate(t.getUTCDate()+k);return t.toISOString().slice(0,10);}
-  function label(s){var t=ak(new Date()).date;if(s===t)return'Tonight';if(s===shift(t,1))return'Tomorrow';var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12)).toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});}
-  var V=[[6,'Excellent odds','A major storm is forecast. If it’s clear, get in the hot tub and look up. Displays can fill the whole sky.'],[5,'Strong odds','Storm-level activity. Expect a real show overhead on a clear night, not just a glow on the horizon.'],[4,'Good odds','Active enough to see from the cabins on a clear night, usually as arcs across the northern sky. Worth staying up for.'],[3,'Fair odds','A faint arc low on the northern horizon is likely if it’s clear. Give your eyes 20 minutes in the dark to adjust.'],[2,'Low odds','Quiet conditions forecast. A camera may pick up more than your eyes will. Activity can jump with little warning, so it is worth a look.'],[0,'Long shot','Very quiet forecast. The sky here is dark and away from town lights, so it’s still worth a look before bed.']];
-  function verdict(kp){for(var i=0;i<V.length;i++)if(kp>=V[i][0])return V[i];return V[V.length-1];}
-  // No fetch options on purpose: {cache:'no-store'} makes NOAA refuse the request.
-  fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
-    var recs=[];
-    if(Array.isArray(data[0])){var h=data[0].map(function(x){return String(x).toLowerCase()}),iT=h.indexOf('time_tag'),iK=h.indexOf('kp');if(iT<0)iT=0;if(iK<0)iK=1;data.slice(1).forEach(function(r){recs.push({t:r[iT],k:r[iK]})});}
-    else data.forEach(function(o){recs.push({t:o.time_tag,k:(o.kp!==undefined?o.kp:o.kp_index)})});
-    var nights={};
-    recs.forEach(function(r){var kp=parseFloat(r.k);if(isNaN(kp))return;var raw=String(r.t).replace(' ','T');if(!/(Z|[+-]\\d\\d:?\\d\\d)$/.test(raw))raw+='Z';var t=new Date(raw);if(isNaN(t))return;var a=ak(t),key=a.hour>=20?a.date:(a.hour<6?shift(a.date,-1):null);if(!key)return;if(!(key in nights)||kp>nights[key])nights[key]=kp;});
-    var today=ak(new Date()).date, keys=Object.keys(nights).filter(function(k){return k>=today}).sort().slice(0,3);
-    if(!keys.length)throw 0;
-    var first=nights[keys[0]],v=verdict(first),r1=function(x){return Math.round(x*10)/10};
-    document.getElementById('sa-kp-label').textContent=label(keys[0]);
-    document.getElementById('sa-kp-val').textContent='Kp '+r1(first);
-    document.getElementById('sa-kp-verdict').textContent=v[1];
-    document.getElementById('sa-a-copy').textContent=v[2]+' We’re forty-five minutes from Anchorage, with dark skies and a hot tub to watch from.';
-    if(keys.some(function(k){return nights[k]>=5}))document.getElementById('sa-a-head').textContent='The next few nights look good';
-    document.getElementById('sa-a-nights').innerHTML=keys.map(function(k){return '<li><div class="d">'+label(k)+'</div><div class="k">Kp '+r1(nights[k])+'</div></li>'}).join('');
-  }).catch(function(){document.getElementById('sa-kp-val').textContent='';document.getElementById('sa-kp-verdict').textContent='';document.getElementById('sa-kp-label').textContent='Aurora season';});
-})();
-</script>
+${auroraBox()}
 
 <div class="band" role="img" aria-label="Aurora View Stay" style="background-image:url('${P.auroraFront}')"></div>
 
@@ -734,7 +722,7 @@ const GUIDES = [
     hero: ['Cabins with private hot tubs', 'A hot tub of your own, 45 minutes from Anchorage.', 'Every cabin at Stay Alaska has its own outdoor jacuzzi on its own deck. Nobody else uses it, nobody books a time slot, and it runs all year — summer evenings, January nights, and everything in between.'],
     sections: [
       ['Not a shared spa', `<p>Hotels that advertise a hot tub usually mean one tub for the whole building. Here, each detached cabin has its own on its own deck, with a Traeger grill beside it. Guests write about soaking after a long drive, and one couple had a bear wander by while they were in the water.</p>`],
-      ['Aurora from the water', `<p>From fall through spring, the best seat for the northern lights is the hot tub. We are out of town, away from Palmer's lights. On a clear night with activity in the forecast, turn off the porch light, get in and look north.</p>`],
+      ['Aurora from the water', `<p>From fall through spring, the best seat for the northern lights is the hot tub (see <a href="${AURORA_PAGE}">tonight's forecast</a>). We are out of town, away from Palmer's lights. On a clear night with activity in the forecast, turn off the porch light, get in and look north.</p>`],
       ['How far it is', rows(DRIVES.slice(0, 3))],
     ],
     faq: [
@@ -760,16 +748,57 @@ const GUIDES = [
       ['Do the cabins have hot tubs?', 'Yes. Every stay has its own private outdoor jacuzzi, which is welcome after a day on the ice.'],
     ] },
 ];
-for (const g of GUIDES) pages.push({ path: g.path, title: g.title, description: g.description, cls: 'gp-page', top: { title: 'Stay Alaska', photo: g.photo }, extraHead: faqLD(g.faq), body: `
+for (const g of GUIDES) pages.push({ path: g.path, aurora: true, title: g.title, description: g.description, cls: 'gp-page', top: { title: 'Stay Alaska', photo: g.photo }, extraHead: faqLD(g.faq), body: `
 ${hero(...g.hero, `${btnBook()}<a class="btn btn-ghost" href="/rooms/">See the cabins</a>`)}
 ${g.sections.map(([h, html], i) => `<section class="gp-sec${i % 2 ? ' gp-alt' : ''}"><div class="wrap gp-two"><div><h2>${h}</h2></div><div class="gp-prose">${html}</div></div></section>`).join('\n')}
 ${staysBlock}
 ${faqBlock(g.faq)}
 ${cta('Book direct for the best rate.', 'Live availability on our own booking site, with no service fee. Questions first? Call or text ' + SITE.phone + '.', `${btnBook()}<a class="btn btn-ghost" href="/local-attractions/">Things to do nearby</a>`)}` });
 
+// ---------------------------------------------------------------- northern lights forecast
+// Live box (assets/aurora.js, PMS forecast) plus the evergreen viewing guide people search for.
+const AURORA_FAQ = [
+  ['Can you see the northern lights in Palmer, Alaska?', 'Yes. Palmer sits at about 61.6° north, far enough north that the aurora is a regular sight from late August to mid-April on clear, dark nights. You need darkness, a clear sky and enough geomagnetic activity at the same time.'],
+  ['What Kp do you need to see the aurora in Palmer?', 'Around Kp 3 the lights can show low over the northern horizon. At Kp 4 or higher they often climb overhead. Kp is only half of it: the sky also has to be clear and dark.'],
+  ['What is the best month for northern lights near Palmer?', 'Any month from September through March works. Late December has the longest nights, with the sun up only about five and a half hours. The weeks around the spring and fall equinoxes are often especially active.'],
+  ['What time of night is best?', 'The lights can show anytime it is fully dark, but they are often strongest between about 11 PM and 2 AM Alaska time. Step outside every 30 minutes or so rather than waiting for one perfect moment.'],
+  ['How do the email alerts work?', 'Sign up with your email and confirm the link we send. On evenings when the forecast is strong and the sky over the valley should be dark and clear enough, we send one email with the best viewing hours. There are no other emails, and every alert has an unsubscribe link.'],
+  ['Can I watch the northern lights from a hot tub?', 'At Stay Alaska, yes. Every cabin has its own private outdoor hot tub on its deck, out in the Knik River valley away from town lights. On a clear night with activity, turn off the porch light, get in and look north.'],
+];
+pages.push({ path: AURORA_PAGE, title: 'Northern Lights Forecast Tonight: Palmer, Alaska | Stay Alaska',
+  description: 'Tonight’s northern lights forecast for Palmer and the Mat-Su Valley: aurora strength, cloud cover and the best viewing hours, updated every 10 minutes. Free email alerts.',
+  cls: 'gp-page nl-page', top: { title: 'Northern Lights', photo: P.auroraFront }, extraHead: faqLD(AURORA_FAQ), body: `
+${hero('Palmer, Alaska aurora forecast', 'Will the northern lights be out tonight?', 'Tonight’s forecast for Palmer and the Mat-Su Valley, built from three things that all have to line up: aurora strength from NOAA, cloud cover over the valley, and how dark it gets. It updates every 10 minutes.')}
+${auroraBox(true)}
+<section class="gp-sec"><div class="wrap gp-two"><div><h2>How to read the forecast</h2></div><div class="gp-prose">
+<p><b>Kp</b> is NOAA’s 0 to 9 scale of geomagnetic activity. In Palmer, around Kp 3 can bring a glow low in the north, and Kp 4 or more often brings the lights overhead.</p>
+<p><b>Cloud cover</b> matters as much as Kp. A strong storm behind solid cloud shows you nothing, while a modest night under a clear sky can be beautiful. We check the cloud forecast for the Knik River valley hour by hour.</p>
+<p><b>Darkness</b> is the third piece. From late April to mid-August, Alaska nights stay too light to see the aurora, however active it is.</p>
+<p>A forecast is a probability, not a promise. The aurora comes and goes in waves, so check the sky now and then through the evening.</p>
+</div></div></section>
+<section class="gp-sec gp-alt"><div class="wrap gp-two"><div><h2>When to look</h2></div><div class="gp-prose">
+<p><b>Season:</b> late August through mid-April. September and March are often active, and December and January give you the most hours of darkness.</p>
+<p><b>Time of night:</b> anytime it is fully dark, but often strongest from about 11 PM to 2 AM.</p>
+<p><b>Which way:</b> north. It often starts as a pale green arc low on the northern horizon, then brightens, ripples and can spread across the sky.</p>
+</div></div></section>
+<section class="gp-sec"><div class="wrap gp-two"><div><h2>Where to watch near Palmer</h2></div><div class="gp-prose">
+<p>Get away from streetlights and find an open view to the north. Downtown Palmer and Wasilla are bright, so head out of town.</p>
+<p><b>The Knik River valley</b>, east of Palmer, is dark and wide open. Use pullouts and parking areas, and pull fully off the road.</p>
+<p><b>Hatcher Pass</b>, about an hour from us, gets you up above the valley. In winter the paved road is open to the lower lot at Independence Mine; check road and avalanche conditions before you go.</p>
+<p>Or skip the drive: every Stay Alaska cabin has a private hot tub on its own deck, out of town in the Knik River valley.</p>
+</div></div></section>
+<section class="gp-sec gp-alt"><div class="wrap gp-two"><div><h2>Photographing it</h2></div><div class="gp-prose">
+<p><b>Phones work well now.</b> Use night mode and hold the phone still: rest it on a deck rail or a car roof. Phone cameras often pick up a faint aurora before your eyes do.</p>
+<p><b>With a camera:</b> use a tripod, focus manually on a distant light or bright star, open the lens wide, and start around ISO 1600 with an exposure of 5 to 10 seconds. Shorten the exposure when the lights move fast.</p>
+<p><b>Dress for it.</b> Winter nights here can drop below zero. Hand warmers and a spare battery in an inside pocket help, because cold drains batteries fast.</p>
+</div></div></section>
+${faqBlock(AURORA_FAQ)}
+${cta('Watch from your own hot tub.', 'Four cabins near Palmer, each with a private outdoor hot tub, out in the Knik River valley away from town lights. Open all year.', `${btnBook()}<a class="btn btn-ghost" href="/cabins-with-hot-tubs-alaska/">Hot tub cabins</a>`)}` });
+
 // ---------------------------------------------------------------- write
 mkdirSync(join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, 'assets', CSS_NAME), CSS);
+writeFileSync(join(OUT, 'assets', AURORA_JS_NAME), AURORA_JS);
 writeFileSync(join(OUT, 'assets', 'site.css'), CSS); // old name, for anyone still holding it
 if (existsSync(join(ROOT, 'img'))) cpSync(join(ROOT, 'img'), join(OUT, 'img'), { recursive: true, filter: (f) => !f.endsWith('SOURCES.txt') && !existsSync(f + '.webp') }); // originals stay in the repo; the site ships the web copies
 for (const p of pages) {
