@@ -70,6 +70,7 @@ const P = {
   knik2: img('2026/01/4f_5_11zon-1.jpg'),
   pioneer: img('2026/08/pionner-peak.webp'),
   heli: img('2026/02/Photo-161-scaled.jpg'),
+  goldbuckle: img('2026/12/goldbuckle-utv-water.jpg'), // from akgoldbuckletours.com, used with their permission
   reindeer: img('2026/04/Reindeer-farm.jpg'),
   eklutna: img('2026/04/eklutna.jpg'),
   bannerStay: img('2026/04/3-Bedroom-Full-Deck.png'),
@@ -530,6 +531,9 @@ const ATTR = [
     ['Helicopter tours out over the glaciers and mountain ranges, with landings on remote ice fields you can\'t reach by road or trail. They also run glacier hikes, wildlife viewing, and backcountry trips.', 'This is the splurge, and the one guests write home about. Book it early in your stay — if weather cancels the flight, you\'ll want a second chance at it before you leave.'], null, 'See their tours'],
   ['knik', 'Knik Glacier', 'Knik Glacier', 'https://www.knikglacier.com/', P.knik2, [['5 min', 'From the cabins'], ['Half day', 'Typical trip'], ['Both', 'Guided or on your own']],
     ['Jet boat tours, glacier hikes, sightseeing runs, and photography trips — or park free at Knik Glacier Tours and head up the Knik River corridor on your own by bike or on foot.', 'The flexibility is what makes it work for most people. You can hand the day to a guide, or you can just go look at it yourself.'], null, 'Tours and access'],
+  ['goldbuckle', 'UTV glacier tours', 'Gold Buckle Tours', 'https://akgoldbuckletours.com/', P.goldbuckle, [['~20 min', 'To the meeting spot'], ['1–7 hrs', 'Three tour lengths'], ['Up to 6', 'Per heated UTV']],
+    ['Gold Buckle Tours runs guided side-by-side tours out the Knik River valley toward Knik Glacier. The machines are fully enclosed Kawasaki crew cabs with heat, a windshield with wipers and seats for six, so you stay warm and dry crossing creeks and gravel riverbeds. You drive yourself behind a guide, and no off-road experience is needed.', 'There are three lengths: a one-hour ride along the riverbed, good for families and first-timers; a 3 to 4 hour trip to Friday Creek with distant glacier views; and a 6 to 7 hour run all the way to the glacier lagoon, with floating ice and a hot lunch.'],
+    ['Drivers must be 18 or older with a valid license; passengers just ride along', 'Tours meet at Alaska Raceway Park in Palmer (the yellow gate)', 'Bring layers, gloves and sunglasses: the wind off the glacier is cold', 'Book ahead online. High water can cancel or reschedule a trip'], 'Tours and booking'],
   ['pioneer', 'Pioneer Peak', 'Pioneer Peak', 'https://www.alltrails.com/trail/us/alaska/pioneer-peak-trail', P.pioneer, [['8 min', 'To the trailhead'], ['Strenuous', 'Difficulty'], ['Full day', 'Plan for']],
     ['The peak that towers over the Matanuska Valley, eight minutes up the road. It\'s a serious climb — steep, sustained, and not a casual afternoon — but the payoff is a full view across the valley, the glaciers, and the ranges beyond.', 'Start early, carry more water than you think you need, and tell us your plan before you go. We keep a Garmin inReach you\'re welcome to borrow.'], null, 'Trail details'],
   ['reindeer', 'Reindeer Farm', 'Reindeer Farm', 'https://reindeerfarm.com/', P.reindeer, [['15 min', 'From the cabins'], ['1–2 hrs', 'Typical visit'], ['All ages', 'Good for']],
