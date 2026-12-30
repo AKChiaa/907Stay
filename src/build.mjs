@@ -295,7 +295,7 @@ pages.push({ path: '/', aurora: true, title: 'Cabins with Private Hot Tubs near 
 <h3>Aurora View Stay</h3>
 <p class="hm-stay-sub">Three bedrooms · Sleeps 7</p>
 <p>A private three-bedroom house for families and small groups. The living room has a 20 × 16 ft picture window looking straight out at the wilderness — it's the reason most people book it.</p>
-<div class="hm-stay-meta"><span>1,500 sq ft</span><span>2 full baths</span><span>King + 2 full beds</span></div>
+<div class="hm-stay-meta"><span>1,500 sq ft</span><span>2 full baths</span><span>King, queen + full</span></div>
 <div class="hm-stay-actions"><a class="btn btn-primary" href="${SITE.book}">Book now</a>${ext(SITE.videoAurora, 'Watch the video tour', 'hm-tour')}</div>
 </div>
 </article>
@@ -305,7 +305,7 @@ pages.push({ path: '/', aurora: true, title: 'Cabins with Private Hot Tubs near 
 <h3>Spruce, Birch &amp; Willow</h3>
 <p class="hm-stay-sub">One bedroom · Sleeps 4</p>
 <p>Three identical cabins set back in the trees, spaced for privacy. Right-sized for a couple, and workable for four with the twin rollaways set up in the living area. Book two if you're travelling together.</p>
-<div class="hm-stay-meta"><span>750 sq ft</span><span>1 full bath</span><span>Queen + 2 twins</span></div>
+<div class="hm-stay-meta"><span>750 sq ft</span><span>1 full bath</span><span>Queen + 2 twin rollaways</span></div>
 <div class="hm-stay-actions"><a class="btn btn-primary" href="${SITE.book}">Book now</a>${ext(SITE.videoCabins, 'Watch the video tour', 'hm-tour')}</div>
 </div>
 </article>
@@ -393,7 +393,7 @@ ${hero('The Cabins', 'Four cabins. One quiet property.', 'A three-bedroom house 
 <div class="rm-unit-body"><p>The largest place on the property, and the one families book. Floor-to-ceiling windows across the living room look out at the mountains — guests have watched a mama moose and her calves walk past while drinking their coffee. Two couples travelling together fit here without anyone drawing the short straw on beds.</p></div>
 </div>
 ${specs([['3', 'Bedrooms'], ['2', 'Full baths'], ['7', 'Sleeps'], ['1,500', 'Square feet']])}
-${dash(['Three separate bedrooms — a king and two full beds', 'Two full bathrooms', 'Fully equipped kitchen, washer and dryer', 'Open living and dining area', 'Wraparound private deck', 'Jacuzzi under an open Alaskan sky', 'Traeger grill for cooking outside', 'Quiet, wooded surroundings — wildlife is routine'], 'rm-feats')}
+${dash(['Three separate bedrooms: a king, a queen and a full', 'Two full bathrooms', 'Fully equipped kitchen, washer and dryer', 'Open living and dining area', 'Wraparound private deck', 'Jacuzzi under an open Alaskan sky', 'Traeger grill for cooking outside', 'Quiet, wooded surroundings — wildlife is routine'], 'rm-feats')}
 <div class="rm-book-row"><a class="btn btn-primary" href="${SITE.book}">Check dates &amp; rates</a><p class="rm-book-note">Booking direct — no platform service fee.</p></div>
 ${gallery([[P.auroraFront, 'Aurora View Stay from the front'], [P.auroraDeck, 'The wraparound deck and hot tub'], [P.auroraDeck2, 'Deck with a mountain view'], [P.aurora1, 'Inside Aurora View Stay'], [P.aurora2, 'Inside Aurora View Stay']], '3B1')}
 </div></section>
@@ -709,7 +709,7 @@ ${hero('Policies', 'House rules, terms and privacy.', 'The short list of rules t
 // Each has a short FAQ, also given to Google as FAQ data.
 const faqLD = (faq) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) })}</script>`;
 const faqBlock = (faq) => `<section class="gp-sec gp-alt"><div class="wrap gp-prose"><h2>Questions people ask</h2>${faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</div></section>`;
-const STAYS = [['Aurora View Stay', 'Three bedrooms, two baths, about 1,500 sq ft. King plus two full beds; sleeps up to 7. Mountain views.'], ['Willow, Birch & Spruce', 'One-bedroom cabins, about 750 sq ft. Queen plus two twin pull-outs; sleeps up to 4. Two sit back in the forest, one opens to the mountains.']];
+const STAYS = [['Aurora View Stay', 'Three bedrooms, two baths, about 1,500 sq ft. A king, a queen and a full bed; sleeps up to 7. Mountain views.'], ['Willow, Birch & Spruce', 'One-bedroom cabins, about 750 sq ft. A queen bed, plus two twin rollaways that set up in the living room; sleeps up to 4. Two sit back in the forest, one opens to the mountains.']];
 const staysBlock = `<section class="gp-sec"><div class="wrap"><p class="eyebrow">The stays</p><h2 class="h2">Detached cabins, each with its own hot tub.</h2><div class="gp-grid">${STAYS.map(([h, p]) => `<div class="gp-card"><h3>${h}</h3><p>${p}</p></div>`).join('')}<div class="gp-card"><h3>In every one</h3><p>A private outdoor jacuzzi, a Traeger grill, a full kitchen, Starlink wifi, heat and A/C, a washer and dryer, and self check-in.</p></div></div></div></section>`;
 const DRIVES = [['Anchorage airport (ANC)', '~45 min'], ['Downtown Palmer', '~15 min'], ['Knik Glacier / Alaska Glacier Lodge', '~5 min'], ['Pioneer Peak trailhead', '~8 min'], ['Reindeer Farm', '~15 min'], ['Hatcher Pass', '~1 hr']];
 
