@@ -70,6 +70,7 @@ const P = {
   knik2: img('2026/01/4f_5_11zon-1.jpg'),
   pioneer: img('2026/08/pionner-peak.webp'),
   heli: img('2026/02/Photo-161-scaled.jpg'),
+  indmine: img('2026/12/independence-mine.jpg'), // Chris's own photo
   goldbuckle: img('2026/12/goldbuckle-utv-water.jpg'), // from akgoldbuckletours.com, used with their permission
   reindeer: img('2026/04/Reindeer-farm.jpg'),
   eklutna: img('2026/04/eklutna.jpg'),
@@ -538,7 +539,7 @@ const ATTR = [
     ['The peak that towers over the Matanuska Valley, eight minutes up the road. It\'s a serious climb — steep, sustained, and not a casual afternoon — but the payoff is a full view across the valley, the glaciers, and the ranges beyond.', 'Start early, carry more water than you think you need, and tell us your plan before you go. We keep a Garmin inReach you\'re welcome to borrow.'], null, 'Trail details'],
   ['reindeer', 'Reindeer Farm', 'Reindeer Farm', 'https://reindeerfarm.com/', P.reindeer, [['15 min', 'From the cabins'], ['1–2 hrs', 'Typical visit'], ['All ages', 'Good for']],
     ['The one families come back talking about. You hand-feed the reindeer with the mountains right behind them.', 'There\'s more than reindeer — moose, bison, elk, alpacas, and yaks are all on the property. If you\'ve got kids and one free morning, spend it here.'], null, 'Hours and tickets'],
-  ['hatcher', 'Hatcher Pass', 'Independence Mine & Hatcher Pass', 'https://dnr.alaska.gov/parks/aspunits/matsu/hatcherpassema.htm', null, [['~1 hr', 'From the cabins'], ['Half day', 'Typical trip'], ['Year-round', 'Hikes in summer, snow in winter']],
+  ['hatcher', 'Hatcher Pass', 'Independence Mine & Hatcher Pass', 'https://dnr.alaska.gov/parks/aspunits/matsu/hatcherpassema.htm', P.indmine, [['~1 hr', 'From the cabins'], ['Half day', 'Typical trip'], ['Year-round', 'Hikes in summer, snow in winter']],
     ['Hatcher Pass climbs out of the valley into the Talkeetna Mountains. Near the top sits Independence Mine, a gold mine that ran from the late 1930s to about 1950 and is now a state historical park. The bunkhouses, the manager\'s house and the mill buildings still stand above treeline, and in summer trails run out across the tundra to lakes and ridges.', 'In winter the paved road from Palmer stays open to the lower lot at Independence Mine (only the last mile closes), and it\'s where locals go to sled, ski and snowshoe. The gravel road over the summit, past the mine, opens only in summer, roughly July to mid-September.'],
     ['A state parks parking fee applies at the mine and the trailheads', 'In summer the gate to the mine closes in the evening, so don\'t get locked in', 'Avalanches can close the road in winter: check road conditions before you go', 'Brown bears live up there. Make noise on the trails'], 'Park and road info'],
   ['tailrace', 'Eklutna Tailrace', 'Eklutna Tailrace', 'https://www.alltrails.com/trail/us/alaska/eklutna-tailrace-trail', P.eklutna, [['~25 min', 'From the cabins'], ['Easy', 'Difficulty'], ['1 hr', 'Typical visit']],
